@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 36`
+`contentSubpillarRun: 37`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: SKIPPED next session (counter = 36, even); fires the one after.
+Next subpillar: FIRES next session (counter = 37, odd). C1 continues at L3.9.
 
 ---
 
@@ -136,7 +136,8 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 
 **Cycle 13 — IN PROGRESS**
 - ✅ Functionality (2026-11-27, automated) — F12 flashcard example sentence + 2 bug fixes (Friday Home crash, "Hear “undefined”") + content subpillar C1 L3.8 **DEPLOYED LIVE** (build 20261127b)
-- Next: UI
+- ✅ UI (2026-11-30, automated) — U10 night theme for sub-level / level-champion / placement / story-complete screens **DEPLOYED LIVE** (commit `90a200a`, build 20261130)
+- Next: UX
 
 **Cycle 7 — COMPLETE**
 - ✅ Functionality (2026-08-17, automated)
@@ -2177,6 +2178,15 @@ commit) but were verified against real code before any fix landed.
 | `ribbit-summary.md` | Old v1 architecture reference (partially outdated) |
 
 ---
+
+### 2026-11-30 — UI Pillar (~20 min, automated) — Cycle 13
+
+**DEPLOYED LIVE** (commit `90a200a`, build 20261130 in `4004da8`).
+- **U10 · Night-theme sweep of the other full-bleed screens.** Reproduced first: at night the sub-level celebration kept its near-white gradient while text went light, so "Sub-level Complete!" was almost invisible; the story-complete splash used `--navy`, which flips to pale mint at night, under white text. Placement test (topbar, age buttons, options, letter badges, result card) and the level-champion screen were also hard-coded light.
+- Fix is tokens only: existing `--card`, `--border`, `--quiz-bg`, plus new `--celeb-glow-green`, `--celeb-glow-gold`, `--celeb-fade`, `--splash-bg` (literal `#1A3260` in light, since `--navy` can't be reused). Light theme computes identical colours to before (checked).
+- Verified at 375 + 820, light + night: sub-level, level-champion, placement item + result, story-complete; golden path home → library → reader → quiz → celebration; no horizontal scroll. Console: only the expected local `/api/me` 404s.
+- Not touched: `.lc-celeb-label` (#f9ad3b on near-white in light theme) is low-contrast in light mode; small, logged as U12.
+- Subpillar skipped (counter was 36, even). Next: Cycle 13, UX. Subpillar fires next run.
 
 ### 2026-11-27 — Functionality Pillar + Content Subpillar (~25 min, automated) — Cycle 13
 
