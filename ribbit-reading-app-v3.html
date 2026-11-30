@@ -39,6 +39,8 @@
       --cover-dim:transparent; /* night theme tones story-card covers down */
       /* celebration screen surfaces — tokenised so the night theme can swap them */
       --celeb-bg:#FFFDF8; --celeb-surface:#fff; --celeb-tint:#EBF9DE; --celeb-green:#2D6B12; --celeb-pill-bg:#F0F8E8; --celeb-pill-border:#C4E89A; --celeb-muted-bg:#F0F3F7;
+      /* sub-level / level-champion glows + story-complete splash (literal hex: --navy turns pale at night) */
+      --celeb-glow-green:#f0fff4; --celeb-glow-gold:#fff8e1; --celeb-fade:#fff; --splash-bg:#1A3260;
     }
     /* ── NIGHT THEME — override surface tokens only; accent/level/primary colours unchanged ── */
     @media (prefers-color-scheme: dark) {
@@ -49,6 +51,7 @@
         --quiz-bg:#14231a; --correct-text:#4ade80; --wrong-text:#f87171;
         --shadow-sm:0 2px 8px rgba(0,0,0,.35); --shadow:0 2px 10px rgba(0,0,0,.45); --shadow-lg:0 4px 16px rgba(0,0,0,.6); --cover-dim:rgba(20,35,26,.2); --cover-img-bright:.88; --reader-backdrop-bright:.7;
       --celeb-bg:var(--bg); --celeb-surface:var(--card); --celeb-tint:rgba(114,201,58,.2); --celeb-green:#8fd66a; --celeb-pill-bg:rgba(114,201,58,.12); --celeb-pill-border:#3f6b2c; --celeb-muted-bg:var(--card);
+      --celeb-glow-green:rgba(114,201,58,.14); --celeb-glow-gold:rgba(249,173,59,.14); --celeb-fade:var(--bg); --splash-bg:#1e3325;
       }
     }
     :root[data-theme="dark"] {
@@ -58,6 +61,7 @@
         --quiz-bg:#14231a; --correct-text:#4ade80; --wrong-text:#f87171;
       --shadow-sm:0 2px 8px rgba(0,0,0,.35); --shadow:0 2px 10px rgba(0,0,0,.45); --shadow-lg:0 4px 16px rgba(0,0,0,.6); --cover-dim:rgba(20,35,26,.2); --cover-img-bright:.88; --reader-backdrop-bright:.7;
       --celeb-bg:var(--bg); --celeb-surface:var(--card); --celeb-tint:rgba(114,201,58,.2); --celeb-green:#8fd66a; --celeb-pill-bg:rgba(114,201,58,.12); --celeb-pill-border:#3f6b2c; --celeb-muted-bg:var(--card);
+      --celeb-glow-green:rgba(114,201,58,.14); --celeb-glow-gold:rgba(249,173,59,.14); --celeb-fade:var(--bg); --splash-bg:#1e3325;
     }
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth;background:var(--bg)}
@@ -701,18 +705,18 @@
 
     /* ══ PLACEMENT TEST — full-bleed, no app shell. Never shows a score or a wrong answer:
        the frog is finding its pond, not passing an exam. ══ */
-    .place-screen{min-height:100vh;display:flex;flex-direction:column;background:#F5F9EF}
-    .place-topbar{height:56px;background:white;display:flex;align-items:center;padding:0 16px;gap:12px;border-bottom:1.5px solid #EAF0E2;flex-shrink:0}
+    .place-screen{min-height:100vh;display:flex;flex-direction:column;background:var(--quiz-bg)}
+    .place-topbar{height:56px;background:var(--card);display:flex;align-items:center;padding:0 16px;gap:12px;border-bottom:1.5px solid var(--border);flex-shrink:0}
     .place-title{font-family:var(--font-head);font-weight:800;font-size:13px;color:var(--text)}
     .place-dots{display:flex;gap:5px;margin-left:auto}
-    .place-dot{width:8px;height:8px;border-radius:50%;background:#E5E9EE}
+    .place-dot{width:8px;height:8px;border-radius:50%;background:var(--border)}
     .place-dot.place-dot-done{background:var(--primary)}
     .place-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
     .place-frog{font-size:64px;margin-bottom:14px;animation:float 3.5s ease-in-out infinite}
     .place-head{font-family:var(--font-head);font-weight:900;font-size:22px;color:var(--navy);margin-bottom:10px}
     .place-sub{font-size:14px;color:var(--text-muted);line-height:1.6;max-width:440px;margin-bottom:24px}
     .place-age-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:100%;max-width:520px}
-    .place-age-btn{min-height:56px;background:white;border-radius:14px;box-shadow:var(--shadow-sm);font-family:var(--font-head);font-weight:900;font-size:18px;color:var(--text)}
+    .place-age-btn{min-height:56px;background:var(--card);border-radius:14px;box-shadow:var(--shadow-sm);font-family:var(--font-head);font-weight:900;font-size:18px;color:var(--text)}
     .place-age-btn:active{background:var(--primary-light)}
     .place-stage{width:100%;max-width:560px}
     .place-prompt-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:22px}
@@ -720,10 +724,10 @@
     .place-cloze{font-size:20px;line-height:1.7;color:var(--text);text-align:left}
     .place-speak-btn{width:52px;height:52px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 4px 14px rgba(186,218,85,.4);color:white}
     .place-options{display:flex;flex-direction:column;gap:10px}
-    .place-option{display:flex;align-items:center;gap:12px;border-radius:14px;padding:15px 16px;text-align:left;box-shadow:var(--shadow-sm);background:white;border:2px solid transparent;font-size:16px;font-weight:700;color:var(--text);min-height:56px}
-    .place-option-badge{width:28px;height:28px;border-radius:50%;background:#F3F4F6;color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+    .place-option{display:flex;align-items:center;gap:12px;border-radius:14px;padding:15px 16px;text-align:left;box-shadow:var(--shadow-sm);background:var(--card);border:2px solid transparent;font-size:16px;font-weight:700;color:var(--text);min-height:56px}
+    .place-option-badge{width:28px;height:28px;border-radius:50%;background:var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
     .place-next-btn{margin-top:20px;width:100%;min-height:56px;background:var(--primary);border-radius:14px;font-family:var(--font-head);font-weight:800;font-size:16px;color:#151515;box-shadow:0 4px 14px rgba(186,218,85,.4)}
-    .place-result-card{background:white;border-radius:20px;box-shadow:var(--shadow-lg);padding:26px;max-width:420px;width:100%}
+    .place-result-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow-lg);padding:26px;max-width:420px;width:100%}
     .place-result-pond{font-family:var(--font-head);font-weight:900;font-size:26px;margin:6px 0 4px}
     .place-result-meta{font-size:13px;color:var(--text-muted);margin-bottom:18px}
     .place-level-chips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:18px}
@@ -774,7 +778,7 @@
     .celeb-tapped-all-saved{font-size:12px;color:var(--celeb-green);font-weight:700;text-align:center;padding:4px 0}
 
     /* ══ SUBLEVEL CELEBRATION SCREEN ══ */
-    .sl-celeb-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;gap:14px;text-align:center;background:linear-gradient(180deg,#f0fff4 0%,#ffffff 100%)}
+    .sl-celeb-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;gap:14px;text-align:center;background:linear-gradient(180deg,var(--celeb-glow-green) 0%,var(--celeb-fade) 100%)}
     .sl-celeb-pond{width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;margin-bottom:4px;box-shadow:0 8px 32px rgba(0,0,0,0.12);animation:bounce-in .65s ease both}
     .sl-celeb-sublabel{font-size:12px;font-weight:800;letter-spacing:0.1em;color:var(--text-muted);text-transform:uppercase}
     .sl-celeb-title{font-family:var(--font-head);font-weight:900;font-size:30px;color:var(--text);line-height:1.1;animation:fade-up .4s .1s ease both}
@@ -784,7 +788,7 @@
     .sl-celeb-btn{margin-top:12px;padding:16px 40px;background:var(--primary);color:#151515;border:none;border-radius:16px;font-size:18px;font-family:var(--font-head);font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(114,201,58,0.35);animation:fade-up .4s .5s ease both}
 
     /* ══ LEVEL CHAMPION CEREMONY ══ */
-    .lc-celeb-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;gap:12px;text-align:center;background:linear-gradient(180deg,#fff8e1 0%,#ffffff 100%)}
+    .lc-celeb-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;gap:12px;text-align:center;background:linear-gradient(180deg,var(--celeb-glow-gold) 0%,var(--celeb-fade) 100%)}
     .lc-celeb-pond{width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(0,0,0,0.12);animation:bounce-in .65s ease both}
     .lc-celeb-badge{animation:bounce-in .7s .15s ease both}
     .lc-celeb-label{font-size:12px;font-weight:800;letter-spacing:0.1em;color:#f9ad3b;text-transform:uppercase;animation:fade-up .4s .1s ease both}
@@ -795,7 +799,7 @@
     .lc-celeb-btn{margin-top:14px;padding:16px 40px;background:linear-gradient(135deg,#f9ad3b,#f5c842);color:#1A3260;border:none;border-radius:16px;font-size:18px;font-family:var(--font-head);font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(249,173,59,0.45);animation:fade-up .4s .6s ease both}
 
     /* ══ STORY-COMPLETE INTERSTITIAL ══ */
-    .sc-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--navy)}
+    .sc-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--splash-bg)}
     .sc-inner{text-align:center;animation:sc-pop .4s cubic-bezier(.17,.67,.42,1.2) both}
     @media(prefers-reduced-motion:reduce){.sc-inner{animation:none}}
     .sc-emoji{font-size:80px;line-height:1}
