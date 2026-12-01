@@ -1679,6 +1679,9 @@ function navigate(screen){
   // Entering Flashcards from the nav should land on the deck list, not resume a half-finished
   // study session. openDeck()/startStudy() set flashView and render() directly, so they're unaffected.
   if(screen==='flashcards' && prevScreen!=='flashcards') state.flashView='decks';
+  // X14: opening a story drops the leftover celebration toasts from the last one (quest, streak,
+  // milestone…), so a long run never plays over the new story. Moving reader → quiz keeps them.
+  if(TOAST_QUIET_SCREENS.includes(screen) && !TOAST_QUIET_SCREENS.includes(prevScreen)) clearStaleToasts();
   render(); window.scrollTo(0,0);
 }
 function enterFromLanding(){
@@ -2154,9 +2157,13 @@ function showToastWhenFree(msg){
   _toastQueue.push(msg);
   if(!_toastPumping) _pumpToastQueue();
 }
+// X14: the reader and quiz are for reading. Queued celebration toasts wait (paused, not lost)
+// while the learner is on either screen and play once they leave, so none sits over story text.
+const TOAST_QUIET_SCREENS=['reader','quiz'];
 function _pumpToastQueue(){
   if(!_toastQueue.length){ _toastPumping=false; return; }
   _toastPumping=true;
+  if(TOAST_QUIET_SCREENS.includes(state.screen)) return setTimeout(_pumpToastQueue,500);
   if(document.querySelector('.toast')) return setTimeout(_pumpToastQueue,400);
   showToast(_toastQueue.shift());
   setTimeout(_pumpToastQueue,2400); // 2s on screen + exit animation + a short gap
@@ -2501,6 +2508,10 @@ function showComboOverlay(correct, streak){
     if(inner) inner.classList.add('combo-exit');
     setTimeout(()=>overlay.remove(),220);
   },650);
+}
+function clearStaleToasts(){
+  _toastQueue.length=0;
+  document.querySelectorAll('.toast').forEach(el=>{ el.classList.add('toast-out'); setTimeout(()=>el.remove(),220); });
 }
 function showToast(msg){
   document.querySelectorAll('.toast').forEach(t=>t.remove());
