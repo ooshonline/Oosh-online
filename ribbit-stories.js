@@ -6585,12 +6585,12 @@ STORIES[3][8].push({
     "compromise":{def:"An agreement where both sides give up something to reach a solution.",pos:"noun"}
   },
   quiz:[
-    {question:"Why was responsibility for the fence on the narrator's family?",options:["Their side was more sheltered","The Taylors had replaced the last fence","The title deeds showed it was their side's responsibility","Their garden was larger"],correct:2,
-     feedback:"'According to the title deeds, responsibility for maintaining it sat with our side.'"},
-    {question:"What was the key practical difference between 1.8m and 1.2m height?",options:["Cost and materials","Legal planning permissions","1.8m gives privacy from a neighbour's upper windows; 1.2m does not","Wind resistance in storms"],correct:2,
-     feedback:"'1.8 metres gives privacy from a neighbour's upper windows. 1.2 metres does not.'"},
-    {question:"Why was simply choosing 1.8m 'precisely what made it awkward'?",options:["It would require planning permission","Exercising the right unilaterally would have damaged the relationship","The Taylors could legally challenge it","The panels were not available in that height"],correct:1,
-     feedback:"'Exercising that right unilaterally would have damaged the relationship.'"},
+    {question:"What do the Taylors' words 'there was no rush' suggest about them at the start?",options:["They wanted to stay on good terms with their neighbors","They did not care what kind of fence went up","They planned to build the new fence themselves","They were angry and wanted to hide it"],correct:0,
+     feedback:"They were polite and patient. Later the story shows how much both families cared about keeping the relationship good."},
+    {question:"Why was the disagreement hard to settle?",options:["The Taylors refused to talk about it","Nobody knew whose fence it was","The fence panels were too expensive","Both families had a fair reason: light or privacy"],correct:3,
+     feedback:"'The central difficulty was that both positions were reasonable.' One side wanted light; the other wanted privacy."},
+    {question:"'Exercising that right unilaterally would have damaged the relationship.' What does 'unilaterally' mean here?",options:["Quickly, before the winter","Alone, without the Taylors agreeing","With official legal papers","On one side of the garden only"],correct:1,
+     feedback:"Acting 'unilaterally' means one side decides without the other side agreeing."},
     {question:"What is the narrator's conclusion about property disputes?",options:["They are mostly about money","The territory involved is small, but something else is being argued about","Privacy is always more important than light","Planning rules should cover these situations"],correct:1,
      feedback:"'The territory involved is always very small, but something else is being argued about.'"}
   ],
@@ -6623,10 +6623,10 @@ STORIES[3][8].push({
      feedback:"'Migrants follow the coastline rather than crossing open sea if they can.'"},
     {question:"What is a 'fall' in birdwatching terms?",options:["The autumn migration season","A decline in bird numbers year-on-year","A sudden arrival of large numbers of migrants needing to rest","A drop in wind that brings birds inland"],correct:2,
      feedback:"'A fall is when overnight wind conditions bring large numbers of migrants to ground — they have been travelling and need to rest.'"},
-    {question:"What pushes migrating birds south from Scandinavia?",options:["Changes in day length","A cold front moving south","Food shortages in northern Europe","Competition from other birds"],correct:1,
-     feedback:"'A cold front moving south across Norway and Sweden at night pushes migrants ahead of it.'"},
-    {question:"How does the narrator describe the decline in fall counts since the 1980s?",options:["The coordinator pointed it out directly","The narrator calculated it from memory","The numbers were in the database — the coordinator did not make a point of saying it","The trust published an annual report about it"],correct:2,
-     feedback:"'The coordinator did not make a point of saying this. The numbers were in the database. You could look them up.'"}
+    {question:"Think about the birds' journey. Which of these happens LAST?",options:["A cold front moves south across Norway and Sweden","The cold front pushes the birds ahead of it","The birds rest in brambles on the English coast","The birds continue south when the weather settles"],correct:3,
+     feedback:"The birds rest on the English coast, 'waiting for the weather to settle before continuing south.'"},
+    {question:"Why does the narrator mention that the station counted over 3,000 birds on fall days in the 1980s?",options:["To suggest that bird numbers have dropped a lot since then","To show that 1,400 birds was a record day","To complain that the coordinator kept secrets","To explain why more volunteers are needed"],correct:0,
+     feedback:"1,400 birds felt like a lot, but the same station once counted over 3,000. The numbers quietly show a big drop."}
   ],
   images:['images/p9/p9_the_migration_count_1.webp','images/p9/p9_the_migration_count_2.webp','images/p9/p9_the_migration_count_3.webp','images/p9/p9_the_migration_count_4.webp','images/p9/p9_the_migration_count_5.webp']
 });
@@ -6653,12 +6653,12 @@ STORIES[3][8].push({
     "condition report":{def:"A professional document describing the current state of an artwork or object.",pos:"noun"}
   },
   quiz:[
-    {question:"How was the hidden mural discovered?",options:["A builder found it during renovation","A local historian researched the building","Covering paint flaked away revealing a fragment beneath","The artist's family contacted the centre"],correct:2,
-     feedback:"'A section of the covering paint flaked away in damp weather, revealing a fragment of the original beneath.'"},
-    {question:"What did Asha say restoration was NOT about?",options:["Removing later damage","Making something look new","Making the original legible","Consolidating what remained"],correct:1,
-     feedback:"'Restoration was not about making something look new — that would be dishonest, she said, because the object was not new.'"},
-    {question:"What did the uncovered section of the mural show?",options:["An abstract pattern","A landscape with trees","A street scene with figures, vehicles, and a market stall","A portrait of the artist"],correct:2,
-     feedback:"'It showed a street scene in what appeared to be the 1930s: figures, vehicles, a market stall.'"},
+    {question:"Which of these happened FIRST?",options:["The committee applied for a heritage grant","Asha came to assess what was underneath","Asha uncovered the artist's signature","Some covering paint flaked away in damp weather"],correct:3,
+     feedback:"First the paint flaked away and showed a face. Then the committee applied for a grant, which paid for Asha to come."},
+    {question:"Why did Asha think making the mural look new would be 'dishonest'?",options:["Because it would pretend the mural was not old","Because new paint would cost too much","Because the artist did not want it changed","Because the grant did not allow new paint"],correct:0,
+     feedback:"'That would be dishonest, she said, because the object was not new.' You do not fake newness."},
+    {question:"Asha wanted to make the original 'legible again'. What does 'legible' mean here?",options:["Bright and colorful","Allowed by law","Clear enough to see and understand","Covered and protected"],correct:2,
+     feedback:"Something 'legible' is clear enough to read or see. Asha wanted people to be able to see the original painting again."},
     {question:"What was left unfinished when Asha's four weeks ended?",options:["The condition report","About two thirds of the mural, still under covering paint","Finding the artist's name","Treating the damp that had caused the original flaking"],correct:1,
      feedback:"'After four weeks, she had uncovered about a third of the mural' — so two thirds remained covered."}
   ],
@@ -6687,12 +6687,12 @@ STORIES[3][8].push({
     "impractical":{def:"Not sensible or possible to do in the circumstances.",pos:"adjective"}
   },
   quiz:[
-    {question:"Where did the grandfather bat in the batting order?",options:["At the top, as an opener","At number five","At nine — eighth or ninth wicket down","As a specialist number eleven"],correct:2,
-     feedback:"'He batted at nine, which means eighth or ninth wicket down.'"},
+    {question:"What does the narrator mean by 'He was not a gifted player by any standard measure'?",options:["He was an ordinary player, but a steady and useful one","He was the best player on the team","He did not enjoy playing cricket","He had only just started playing"],correct:0,
+     feedback:"He was not especially talented, but he 'took wickets irregularly but reliably' for forty-one years."},
     {question:"What was special about the grandfather's bowling delivery?",options:["It was extremely fast","It swung unexpectedly in damp conditions","It was always aimed at the stumps","It was consistently accurate"],correct:1,
      feedback:"'One delivery that swung unexpectedly in damp conditions and accounted for many batsmen.'"},
-    {question:"What happened after the grandfather took the catch?",options:["The batting team disputed it","The umpire was unsure","The fielders appealed genuinely and loudly","The grandfather dropped the ball initially"],correct:2,
-     feedback:"'The appeal from the fielders was genuine and loud.'"},
+    {question:"Why did the grandfather smile 'the way people do when they have done something they were not sure they still could'?",options:["He had just won the match for his team","He had dropped an easy catch earlier","The crowd had cheered his speech","He feared his bad knee would stop him"],correct:3,
+     feedback:"He 'moved carefully because of the knee', so a sudden, difficult catch surprised and pleased him."},
     {question:"What struck the narrator about the pause in the grandfather's speech?",options:["It suggested he was upset","It felt like a performance for the audience","Forty-one years of the same ground had produced something worth pausing for","The grandfather could not remember the names he wanted to thank"],correct:2,
      feedback:"'Forty-one years of the same ground, the same rota, the same tea — and at the end of it, something worth pausing for.'"}
   ],
@@ -6723,12 +6723,12 @@ STORIES[3][8].push({
   quiz:[
     {question:"Why does the narrator help with the letters rather than the grandmother writing them alone?",options:["The grandmother cannot read Polish anymore","The grandmother's written English struggles with formal language","The sister only reads English","The letters need to be typed for delivery"],correct:1,
      feedback:"The grandmother's 'English has never been good with formal written language.'"},
-    {question:"What is the problem with the Polish phrase meaning 'the grey of the morning'?",options:["It has no equivalent English words at all","In English it sounds poetic but does not carry the same emotional weight","It refers to a Polish cultural tradition","The sister does not use the phrase so it would confuse her"],correct:1,
-     feedback:"'In English, \"the grey of the morning\" sounds poetic but does not carry that weight.'"},
-    {question:"What mistake did the narrator make in the second letter?",options:["They addressed it to the wrong person","They wrote in the wrong language by accident","They changed a sentence about the mother from a memory to a criticism","They left out an entire paragraph"],correct:2,
-     feedback:"'A mistake... changed the meaning of a sentence about their mother from a memory to a criticism.'"},
-    {question:"What does the narrator say at the end about precision?",options:["Precision is essential in translation","Some things are more important than precision","Precision improves with practice","The grandmother values precision above all else"],correct:1,
-     feedback:"'Some things are more important than precision.'"}
+    {question:"The phrase carries 'a kind of settled melancholy'. What does 'melancholy' mean here?",options:["A quiet, thoughtful kind of sadness","Great excitement","Strong anger","Feeling very sleepy"],correct:0,
+     feedback:"'Melancholy' is a quiet, thoughtful sadness. The story says it is 'not uncomfortable, more like familiarity.'"},
+    {question:"Why did Hania write back asking who had upset her sister?",options:["The letter was typed instead of handwritten","The narrator added news that was not true","A translation mistake made a fond memory sound like a criticism","The letter was much shorter than usual"],correct:2,
+     feedback:"The narrator's mistake 'changed the meaning of a sentence about their mother from a memory to a criticism.'"},
+    {question:"Why does the narrator think Hania does not notice that the letters are translations?",options:["She does not read the letters carefully","The narrator's Polish is perfect","The grandmother checks every word first","After fifty years, they understand each other whatever the words"],correct:3,
+     feedback:"'They have been writing to each other for fifty years and can read what the other means through whatever words arrive.'"}
   ],
   images:['images/p9/p9_the_translation_1.webp','images/p9/p9_the_translation_2.webp','images/p9/p9_the_translation_3.webp','images/p9/p9_the_translation_4.webp','images/p9/p9_the_translation_5.webp']
 });
