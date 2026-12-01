@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 37`
+`contentSubpillarRun: 38`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: FIRES next session (counter = 37, odd). C1 continues at L3.9.
+Next subpillar: skipped next session (counter = 38, even). C1 continues at L3.10.
 
 ---
 
@@ -137,7 +137,8 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 **Cycle 13 — IN PROGRESS**
 - ✅ Functionality (2026-11-27, automated) — F12 flashcard example sentence + 2 bug fixes (Friday Home crash, "Hear “undefined”") + content subpillar C1 L3.8 **DEPLOYED LIVE** (build 20261127b)
 - ✅ UI (2026-11-30, automated) — U10 night theme for sub-level / level-champion / placement / story-complete screens **DEPLOYED LIVE** (commit `90a200a`, build 20261130)
-- Next: UX
+- ✅ UX (2026-12-01, automated) — X14 toasts pause in reader/quiz + content subpillar C1 L3.9 **DEPLOYED LIVE** (builds 20261201, 20261201b)
+- Next: Content
 
 **Cycle 7 — COMPLETE**
 - ✅ Functionality (2026-08-17, automated)
@@ -2178,6 +2179,14 @@ commit) but were verified against real code before any fix landed.
 | `ribbit-summary.md` | Old v1 architecture reference (partially outdated) |
 
 ---
+
+### 2026-12-01 — UX Pillar + Content Subpillar (~25 min, automated) — Cycle 13
+
+**All DEPLOYED LIVE** (X14 `2da9d39` + bump `ee5f80c`, build 20261201; content `6a091ed` + bump `dbb427b`, build 20261201b).
+- **X14 · Toasts never sit over story text.** The celebration toast queue (`_pumpToastQueue`) now waits while `state.screen` is `reader` or `quiz` (`TOAST_QUIET_SCREENS`), so anything earned mid-read (e.g. a vocab milestone) plays on the celebration screen instead. Opening a story from any other screen calls the new `clearStaleToasts()`, which empties the queue and fades the visible toast, so a long run from the last story doesn't follow the learner in. Reader → quiz keeps the queue. Tap-feedback `showToast()` and the undo toast are untouched.
+- Verified locally at 375 + 768: queued 4 toasts on Home then opened a story (queue 0, toast gone); a toast queued while reading stayed hidden through reader and quiz and played on leaving; "Read Again" from the celebration cleared the queue; golden path home → library → reader → quiz → celebration played by clicks. Console: only the expected local `/api/me` 404.
+- **Content subpillar, C1 L3.9** (`6a091ed`). 13 literal-recall questions across l3.9s1–s5 replaced: 8 inference, 3 vocab-in-context (unilaterally, legible, melancholy), 2 sequencing (LAST, FIRST). Correct answers spread A–D in every story (were mostly B/C). Trimmed three correct answers that were much longer than their distractors (a give-away). American spelling in new copy (neighbors, colorful). Verified in the quiz at 375 + 768.
+- Next: Cycle 13, Content. Subpillar skipped next run (counter 38, even). C1 continues at L3.10.
 
 ### 2026-11-30 — UI Pillar (~20 min, automated) — Cycle 13
 
