@@ -6758,14 +6758,14 @@ STORIES[3][9].push({
     "assessed":{def:"Evaluated carefully to determine value or condition.",pos:"verb"}
   },
   quiz:[
-    {question:"Why did the estate agent suggest an inventory?",options:["It was required by law","It was useful for insurance and deciding what to keep","The removal company needed it","The council required it for planning"],correct:1,
-     feedback:"'Useful for insurance purposes, and also to help with decisions about what to keep, donate, or dispose of.'"},
+    {question:"The aunt 'made decisions quickly, which I had not expected.' What had the narrator expected?",options:["That the aunt would find it hard to let things go","That the aunt would sell the painting first","That the aunt would ask the estate agent to decide","That the aunt would keep all the furniture"],correct:0,
+     feedback:"This is an inference. Forty years of belongings is a lot to sort, so the narrator expected it to be slow and painful. It wasn't."},
     {question:"What did the narrator find strange about compiling the inventory?",options:["The aunt kept interrupting","It took much longer than expected","It made them look at objects as objects rather than as part of someone's life","The rooms were very full"],correct:2,
      feedback:"'An inventory requires you to look at objects as objects rather than as part of the background of someone's life.'"},
-    {question:"What happened when a valuer looked at the painting?",options:["They confirmed it was worth about four pounds","They could not identify who had painted it","They named a figure that made the aunt sit down","They said it should be sent to auction immediately"],correct:2,
-     feedback:"'A valuer came, looked at the back of the canvas, and named a figure that made my aunt sit down.'"},
-    {question:"What did the aunt say after the clearance?",options:["She regretted giving so much away","She said it was lighter","She wished she had kept the painting","She was unsure about the new flat"],correct:1,
-     feedback:"'She said it was lighter, after.'"}
+    {question:"'She is having it assessed properly.' What does 'assessed' mean here?",options:["Cleaned and repaired","Checked by an expert to find out its value","Sold at an auction","Hung back on the wall"],correct:1,
+     feedback:"To 'assess' something is to look at it carefully and decide its value. The valuer's figure surprised everyone, so she wants an expert to check it."},
+    {question:"Why does the narrator mention that the horse is 'the first thing you see when you walk in'?",options:["To show that the new flat is very small","To show that the horse is worth a lot of money","To show that the narrator chose where it went","To show how much the horse still means to the aunt"],correct:3,
+     feedback:"This is an inference. The horse belonged to her father. She gave away almost everything, but she kept it and put it where she sees it every day."}
   ],
   images:['images/p10/p10_the_inventory_1.webp','images/p10/p10_the_inventory_2.webp','images/p10/p10_the_inventory_3.webp','images/p10/p10_the_inventory_4.webp','images/p10/p10_the_inventory_5.webp']
 });
@@ -6792,14 +6792,14 @@ STORIES[3][9].push({
     "authoritative":{def:"Appearing confident, reliable, and knowledgeable.",pos:"adjective"}
   },
   quiz:[
-    {question:"How many of the narrator's photograph identifications were wrong?",options:["Three","Seven","Eleven","Fifteen"],correct:2,
-     feedback:"'I was wrong in eleven of them.'"},
-    {question:"What was the 'misinformation effect' the researcher described?",options:["Remembering things that never happened from imagination","Forgetting things that did happen under stress","Post-event information becoming incorporated into memory, replacing what was actually there","The tendency to believe others rather than yourself"],correct:2,
-     feedback:"'When post-event information becomes incorporated into a person's memory of the original event, replacing or altering what was actually there.'"},
+    {question:"The narrator says the £10 voucher was 'the honest reason most of us went.' What does this suggest?",options:["At first they were not very interested in memory science","The voucher was worth a lot of money to them","Their teacher made them take part","They needed the voucher to buy books"],correct:0,
+     feedback:"This is an inference. They went for the voucher, not the science. By the end, the experiment had changed how the narrator thinks."},
     {question:"When is the misinformation effect most reliable?",options:["When the new information contradicts the original strongly","When the person is young","When the new information is plausible and presented by someone authoritative","When the original event was very emotional"],correct:2,
      feedback:"'Most reliably when the new information is plausible and presented by someone who appears authoritative.'"},
-    {question:"What conclusion does the narrator draw at the end?",options:["They will trust their memory less and verify more","They are considerably more cautious about anything they feel certain about","Memory experiments are unreliable themselves","They would not participate in studies again"],correct:1,
-     feedback:"'I am now considerably more cautious about anything I feel certain about.'"}
+    {question:"Think about the burglary experiment. Which of these happened LAST?",options:["Over half the participants said the jacket was blue","The participants read about a burglar in a dark jacket","A researcher casually mentioned 'the man in the blue jacket'","The participants did a series of unrelated tasks"],correct:0,
+     feedback:"First the passage, then unrelated tasks, then the 'blue jacket' comment. In the final test, over half said the jacket was blue."},
+    {question:"What surprised the narrator most about the experiment?",options:["That they made some mistakes at all","That the false memory felt just as real as a true one","That the researcher had tried to trick them","That their classmates did better than they did"],correct:1,
+     feedback:"'What struck me was not that I had been wrong... What struck me was how certain I had felt.'"}
   ],
   images:['images/p10/p10_the_memory_test_1.webp','images/p10/p10_the_memory_test_2.webp','images/p10/p10_the_memory_test_3.webp','images/p10/p10_the_memory_test_4.webp','images/p10/p10_the_memory_test_5.webp']
 });
@@ -6826,14 +6826,14 @@ STORIES[3][9].push({
     "permitted development":{def:"Building work that has been granted planning approval.",pos:"noun"}
   },
   quiz:[
-    {question:"How does the narrator know construction started in 2014?",options:["A local news article","A planning notice on the hoarding, faded but still legible","The original developer's website","Records at the county office"],correct:1,
-     feedback:"'There is a planning notice still attached to the hoarding, faded but legible, dated 2014.'"},
-    {question:"How did the narrator know when a different company took over the site?",options:["A new planning notice was posted","The original developer announced it publicly","The hoarding was repainted and new contact details appeared","The design of the building changed"],correct:2,
-     feedback:"'The hoarding was repainted and new contact details appeared.'"},
-    {question:"What happened to two of the three developers who held the planning permission?",options:["They were taken over by larger companies","They became insolvent","They sold the permission at a profit","They completed other projects instead"],correct:1,
-     feedback:"'Two of them became insolvent.'"},
-    {question:"What does the narrator say about the computer-generated image on the hoarding?",options:["It is an accurate representation of the future building","It no longer matches the current design","It shows people frozen mid-stride in a forecourt that is still a construction site","It has been replaced three times over twelve years"],correct:2,
-     feedback:"'The people with coffee cups are frozen mid-stride, permanently about to walk past a forecourt that is still a construction site.'"}
+    {question:"'Two of them became insolvent.' What does 'insolvent' mean?",options:["They ran out of money and could not pay what they owed","They moved their business to a different town","They broke the planning rules","They finished the building early"],correct:0,
+     feedback:"An 'insolvent' company cannot pay its debts. That is why two developers could not finish the building."},
+    {question:"Which of these happened FIRST at the site?",options:["A different company repainted the hoarding","The crane was taken down","The concrete frame was poured","Two more floors were added"],correct:2,
+     feedback:"In the first three years the basement was dug and the concrete frame was poured. Then work stopped and the crane was taken down."},
+    {question:"Why was the current owner probably able to buy the site 'at a significant discount'?",options:["The building was almost finished","Earlier developers had failed, so the half-built site was worth less","The town gave the site away for free","The planning permission had run out"],correct:1,
+     feedback:"This is an inference. Two developers went insolvent and the building was still unfinished, so the site sold cheaply. The permission was still live, so it had not run out."},
+    {question:"The narrator calls the picture on the hoarding 'one of the more accurate representations of how long things actually take.' What do they mean?",options:["It shows exactly what the finished building will look like","Computer pictures are more accurate than photos","The building will be finished very soon","Big plans often take far longer than people expect"],correct:3,
+     feedback:"The people in the picture are 'frozen mid-stride' for twelve years. The picture never changes, just like the plan that never gets finished."}
   ],
   images:['images/p10/p10_the_unfinished_building_1.webp','images/p10/p10_the_unfinished_building_2.webp','images/p10/p10_the_unfinished_building_3.webp','images/p10/p10_the_unfinished_building_4.webp','images/p10/p10_the_unfinished_building_5.webp']
 });
@@ -6860,12 +6860,12 @@ STORIES[3][9].push({
     "Section B":{def:"A division of an exam paper.",pos:"noun"}
   },
   quiz:[
-    {question:"What had the narrator decided in advance about getting results?",options:["To check online at exactly seven","To wait for the envelope at school","To ask a friend to check first","To wait until noon when the stress would be less"],correct:1,
-     feedback:"'I decided, in advance, that I would wait for the envelope.' (Then checked the phone at 6:45 anyway.)"},
-    {question:"Which subject grade was much better than expected?",options:["Biology","Chemistry","English Language","English Literature"],correct:3,
-     feedback:"'English Literature was much better than expected.'"},
-    {question:"Why did the narrator spend thirty minutes online after reading the results?",options:["They were comparing their grades with friends","They needed to confirm an acceptance to a course","They were working out whether the shifted grade boundaries meant they had what was needed","They were appealing against the English Language result"],correct:2,
-     feedback:"'The grade boundaries had shifted slightly... I spent thirty minutes online working out whether I had what was needed.'"},
+    {question:"The narrator decided to wait for the envelope, but checked their phone at 6:45. What does this show?",options:["They had forgotten about their plan","Their mother told them to check","The envelope was going to arrive late","They were too curious and nervous to wait"],correct:3,
+     feedback:"This is an inference. They planned to be calm and 'dignified', but when the morning came they could not wait."},
+    {question:"'I had, with a small margin.' What does 'a small margin' mean here?",options:["Just a little more than they needed","Much more than they needed","A little less than they needed","Exactly the grade they hoped for"],correct:0,
+     feedback:"A 'margin' is the extra amount above what you need. A small margin means they only just had enough."},
+    {question:"The narrator says they 'had stopped thinking about it in May.' What does this suggest?",options:["They forgot to study for the exam","They put the exam out of their mind after taking it","They took the exam a second time in May","They did not care about English Language"],correct:1,
+     feedback:"This is an inference. The exam was in May. After it ended, they stopped going over it, so by August they could not remember clearly."},
     {question:"Why did the narrator keep the results slip?",options:["For a future application","It was a legal requirement","They could not say exactly why — it seemed worth keeping","Their mother asked them to"],correct:2,
      feedback:"'I do not know entirely why. It is in the drawer with the other things that seemed, at the time, worth keeping.'"}
   ],
@@ -6894,14 +6894,14 @@ STORIES[3][9].push({
     "likelihood":{def:"The probability of something happening.",pos:"noun"}
   },
   quiz:[
-    {question:"What made the April morning notable for the narrator?",options:["Something unexpected happened","They performed well in a test","The light was genuinely warm for the first time that year","A friend said something kind"],correct:2,
-     feedback:"'I walked to school in morning light that was genuinely warm for the first time that year.'"},
+    {question:"Why does the narrator say the April day would not 'constitute a story'?",options:["It was too long ago to remember well","They were not allowed to tell anyone about it","It was a sad day","Nothing exciting or unusual happened in it"],correct:3,
+     feedback:"'Nothing happened in it.' They walked to school, ate lunch, walked home and did homework. It was an ordinary day."},
     {question:"What does the narrator say about why the day stays in memory?",options:["It involved an important conversation","They felt fully present and paid attention without trying to","They wrote about it at the time","Something unusual happened on the way home"],correct:1,
      feedback:"'I was paying attention without trying to... It existed only as the day itself.'"},
-    {question:"How does the narrator describe the general category of days that stay in memory unexpectedly?",options:["Days when achievements occurred","Days that were saturated with a quality of being fully present","Days with extreme weather","Days when social connections were made"],correct:1,
-     feedback:"'Ordinary days that were particularly themselves... saturated with a quality of being fully present.'"},
-    {question:"What is the narrator's conclusion about creating more such days?",options:["Plan more special activities","You cannot engineer them, but paying attention more often increases the likelihood","Write about each day in a journal","Spend more time outside"],correct:1,
-     feedback:"'You can perhaps increase the likelihood by paying attention more often.'"}
+    {question:"'Which is not a feeling you can manufacture.' What does 'manufacture' mean here?",options:["Build in a factory","Describe in words","Make happen on purpose","Remember clearly"],correct:2,
+     feedback:"Here 'manufacture' means to create something on purpose. You cannot decide to feel that everything is fine; it just happens."},
+    {question:"Why does the narrator say you cannot 'engineer' days like this?",options:["Planning a perfect day would stop it feeling natural","Engineering is too difficult for students","Special days only happen in April","Other people can change your memories"],correct:0,
+     feedback:"'I do not think you can engineer them — that would change what they are.' The day was special because nobody planned it."}
   ],
   images:['images/p10/p10_everything_ordinary_1.webp','images/p10/p10_everything_ordinary_2.webp','images/p10/p10_everything_ordinary_3.webp','images/p10/p10_everything_ordinary_4.webp','images/p10/p10_everything_ordinary_5.webp']
 });
