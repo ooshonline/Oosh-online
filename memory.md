@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 38`
+`contentSubpillarRun: 39`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: skipped next session (counter = 38, even). C1 continues at L3.10.
+Next subpillar: FIRES next session (counter = 39, odd). C1 continues at L2 (Level 3 is done).
 
 ---
 
@@ -138,7 +138,8 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 - ✅ Functionality (2026-11-27, automated) — F12 flashcard example sentence + 2 bug fixes (Friday Home crash, "Hear “undefined”") + content subpillar C1 L3.8 **DEPLOYED LIVE** (build 20261127b)
 - ✅ UI (2026-11-30, automated) — U10 night theme for sub-level / level-champion / placement / story-complete screens **DEPLOYED LIVE** (commit `90a200a`, build 20261130)
 - ✅ UX (2026-12-01, automated) — X14 toasts pause in reader/quiz + content subpillar C1 L3.9 **DEPLOYED LIVE** (builds 20261201, 20261201b)
-- Next: Content
+- ✅ Content (2026-12-02, automated) — C1 L3.10 quiz variety **DEPLOYED LIVE** (commit `11f6443`, build 20261202)
+- Next: Gamification
 
 **Cycle 7 — COMPLETE**
 - ✅ Functionality (2026-08-17, automated)
@@ -167,6 +168,14 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 ---
 
 ## Session Log
+
+### 2026-12-02 — Content Pillar (~15 min, automated) — Cycle 13
+- **C1 · L3.10 quiz variety — DEPLOYED LIVE** (commit `11f6443`, cache-bust `89b6446`, build 20261202). 16 literal-recall questions across l3.10s1–s5 replaced: 10 inference, 4 vocab-in-context (assessed, insolvent, margin, manufacture), 2 sequencing (FIRST / LAST). Correct answers now spread A–D (were mostly C). American spelling in new copy. 4 good existing questions kept.
+- This finishes C1 for all of Level 3 (L3.2–L3.10). Next C1 target: Level 2.
+- Confirmed live at ribbitpond.com/read/ (build 20261202, new questions present, console clean).
+- Verified locally: l3.10s3 reader → all 4 questions answered → feedback shown → celebration at 375 (no h-scroll); l3.10s1 quiz at 768; all 20 `correct` indices checked against the intended answer text. Console: only the expected local `/api/me` 404.
+- Content subpillar: skipped (counter was 38, even). Counter now 39, so it fires next run.
+- Next: Gamification (Cycle 13).
 
 ### 2026-11-25 — Bug Fixes / Implementation Check Pillar (~20 min, automated) — Cycle 12 (completes it)
 - **B-recap-dark — DEPLOYED LIVE** (commit `9435d03`). Reproduced at 375 in night theme: the Home "Last week" recap card was a bright white/blue block (hard-coded gradient, white pills, #1A3260 text). Now token-based (`--primary-light` tint over `--card`, `--border`, `--navy`, `--text`, `--correct-text`); light mode looks the same as before (soft green tint).
