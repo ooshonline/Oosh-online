@@ -2462,12 +2462,12 @@ STORIES[2][0].push({
   quiz:[
     {question:"What is the new teacher's name?",options:["Mr. Evans","Mr. Ellis","Mr. Edwards","Mr. East"],correct:1,
      feedback:"The story says 'We have a new teacher called Mr. Ellis.'"},
-    {question:"Where did the child sit?",options:["At the front","Next to the teacher","Next to Chloe","Alone by the window"],correct:2,
-     feedback:"The story says 'I sat next to my best friend, Chloe.'"},
+    {question:"Why did the child sit next to Chloe?",options:["Mr. Ellis told them to sit there","Chloe is the child's best friend","It was the only empty seat","Chloe needed help with her work"],correct:1,
+     feedback:"This is an inference — they could choose their own seats, and Chloe is the child's best friend."},
     {question:"What will the class do every Friday?",options:["Play games","Do maths","Read anything they like","Watch a film"],correct:2,
      feedback:"The story says 'every Friday we can read anything we like.'"},
-    {question:"What did Mr. Ellis give each student?",options:["A book","A pencil case","A small notebook","A map"],correct:2,
-     feedback:"The story says 'Mr. Ellis gave each of us a small notebook.'"}
+    {question:"How does the child feel at the end of the first day?",options:["Bored","Tired and sad","Worried about the new teacher","Happy about the new school year"],correct:3,
+     feedback:"This is an inference — the child says 'I think this is going to be a good year.'"}
   ],
   images:['images/e1/e1_the_new_classroom_1.webp','images/e1/e1_the_new_classroom_2.webp','images/e1/e1_the_new_classroom_3.webp']
 });
@@ -2492,14 +2492,14 @@ STORIES[2][0].push({
     "chapters":{def:"Sections of a book, usually numbered.",pos:"noun"}
   },
   quiz:[
-    {question:"Where did Mum take the child?",options:["The school library","A bookshop","The public library","A museum"],correct:2,
-     feedback:"The story says 'Mum took me to the public library.'"},
+    {question:"The child 'borrowed two books.' What does this mean?",options:["They took the books home and will bring them back","They bought the books","They gave the books to a friend","They read the books in the library"],correct:0,
+     feedback:"To borrow means to take something for a while and then give it back. They have to bring the books back in three weeks."},
     {question:"What kinds of stories does the child like?",options:["Funny and sad","Animals and adventures","History and science","Mystery and sport"],correct:1,
      feedback:"The story says 'I told her I liked animals and adventures.'"},
     {question:"What is the fox book about?",options:["A fox who learns to read","A fox who finds a family","A fox who travelled across a country","A fox who goes to school"],correct:2,
      feedback:"The story says it 'was about a fox who travelled across a whole country.'"},
-    {question:"How long can they keep the books?",options:["One week","Two weeks","Three weeks","One month"],correct:2,
-     feedback:"The story says 'We have to bring the books back in three weeks.'"}
+    {question:"How does the child feel about the fox book?",options:["It is too hard","It is boring","They want a different book","They love it"],correct:3,
+     feedback:"This is an inference — they read four chapters on the bus and 'do not want to stop.'"}
   ],
   images:['images/e1/e1_the_library_1.webp','images/e1/e1_the_library_2.webp','images/e1/e1_the_library_3.webp']
 });
@@ -2523,12 +2523,12 @@ STORIES[2][0].push({
     "sweeter":{def:"Tasting more sweet — more sugary and pleasant.",pos:"adjective"}
   },
   quiz:[
-    {question:"How long does the child spend at Grandpa's every summer?",options:["One week","Two weeks","Three weeks","One month"],correct:1,
-     feedback:"The story says 'I spend two weeks at my grandpa's house.'"},
+    {question:"Grandpa gave the child 'a pair of green wellies.' What are wellies?",options:["Rubber boots for wet ground","Gloves for gardening","A hat for the sun","A small spade"],correct:0,
+     feedback:"Wellies are rubber boots. The word 'pair' and going outside to work in the garden are clues."},
     {question:"What did Grandpa compare the garden to?",options:["A painting","A living puzzle","A classroom","A supermarket"],correct:1,
      feedback:"The story says 'a garden is like a living puzzle.'"},
-    {question:"What did the child do with the watering can?",options:["Watered the strawberries","Watered the beans","Watered the tomatoes","Watered the flowers"],correct:2,
-     feedback:"The story says 'he let me water the tomatoes with a heavy watering can.'"},
+    {question:"What job did they do FIRST in the garden this morning?",options:["Picked strawberries","Watered the tomatoes","Pulled up weeds","Ate breakfast"],correct:2,
+     feedback:"First Grandpa showed the child how to pull up weeds. Then they watered the tomatoes and picked strawberries."},
     {question:"What did the child ask for at the end?",options:["A pet","A new watering can","Their own piece of garden","To stay longer"],correct:2,
      feedback:"The story says 'I asked if I could have my own small piece of the garden to look after.'"}
   ],
@@ -2557,12 +2557,12 @@ STORIES[2][0].push({
   quiz:[
     {question:"Why did Maya want to win the spelling bee?",options:["For a prize","To get her name on the trophy like her brother","Because her mum asked her to","Because she loved spelling"],correct:1,
      feedback:"The story says 'Her older brother had won it... Maya wanted her name there too.'"},
-    {question:"How many children were in the competition?",options:["Eight","Ten","Twelve","Fifteen"],correct:2,
-     feedback:"The story says 'There were twelve children in the competition.'"},
+    {question:"Why did Maya feel 'sick with nerves' on Friday morning?",options:["She was worried about the spelling bee","She ate too much breakfast","She had a cold","She forgot her homework"],correct:0,
+     feedback:"This is an inference — 'nerves' means feeling worried, and the spelling bee was that day."},
     {question:"What was Maya's hardest word?",options:["Necessary","Possible","Beautiful","Interesting"],correct:0,
      feedback:"The story says 'Maya's hardest word was necessary.'"},
-    {question:"How did Maya's mum react when she won?",options:["She cheered loudly","She ran on stage","She cried happy tears","She stood up and clapped"],correct:2,
-     feedback:"The story says 'she saw her mum crying happy tears.'"}
+    {question:"'The audience clapped.' Who is the audience?",options:["The children in the competition","The teachers who chose the words","Maya's brother and his friends","The people watching the spelling bee"],correct:3,
+     feedback:"The audience is the people who watch a show. They clapped when Maya spelled 'necessary.'"}
   ],
   images:['images/e1/e1_the_spelling_bee_1.webp','images/e1/e1_the_spelling_bee_2.webp','images/e1/e1_the_spelling_bee_3.webp']
 });
@@ -2589,12 +2589,12 @@ STORIES[2][0].push({
   quiz:[
     {question:"How is the farmers' market different from a supermarket?",options:["It is indoors","It is cheaper","The food comes from local farms","It only sells vegetables"],correct:2,
      feedback:"The story says 'All the food comes from local farms.'"},
-    {question:"What does Mr. Petrov sell?",options:["Bread","Flowers","Fruit","Honey"],correct:3,
-     feedback:"The story says 'He sells honey from his own bees.'"},
+    {question:"Why is Mr. Petrov's stall the child's favorite?",options:["He sells cheap bread","He lets the child taste his sweet honey","He gives away free flowers","He has a friendly dog"],correct:1,
+     feedback:"This is an inference — Mr. Petrov lets the child taste a spoonful, and it is 'the sweetest thing I have ever tasted.'"},
     {question:"What did the child choose for dinner?",options:["Purple carrots","Yellow corn","Orange pumpkins","Red peppers"],correct:0,
      feedback:"The story says 'I chose a bunch of purple carrots.'"},
-    {question:"How did the purple carrots taste?",options:["Sweeter than orange ones","Exactly the same as orange ones","A little bitter","Much better than orange ones"],correct:1,
-     feedback:"The story says 'they taste exactly the same as orange ones but they look much more interesting.'"}
+    {question:"Why did the child feel proud at dinner?",options:["They cooked dinner by themselves","They ate all their vegetables","Mum said thank you","Dad loved the carrots they chose"],correct:3,
+     feedback:"This is an inference — the child chose the carrots, and Dad said they were the best carrots he had ever eaten."}
   ],
   images:['images/e1/e1_saturday_market_1.webp','images/e1/e1_saturday_market_2.webp','images/e1/e1_saturday_market_3.webp']
 });
