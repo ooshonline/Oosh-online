@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 39`
+`contentSubpillarRun: 40`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: FIRES next session (counter = 39, odd). C1 continues at L2 (Level 3 is done).
+Next subpillar: skipped next session (counter = 40, even). C1 continues at L2.2 (L2.1 done 2026-12-03).
 
 ---
 
@@ -139,7 +139,8 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 - ✅ UI (2026-11-30, automated) — U10 night theme for sub-level / level-champion / placement / story-complete screens **DEPLOYED LIVE** (commit `90a200a`, build 20261130)
 - ✅ UX (2026-12-01, automated) — X14 toasts pause in reader/quiz + content subpillar C1 L3.9 **DEPLOYED LIVE** (builds 20261201, 20261201b)
 - ✅ Content (2026-12-02, automated) — C1 L3.10 quiz variety **DEPLOYED LIVE** (commit `11f6443`, build 20261202)
-- Next: Gamification
+- ✅ Gamification (2026-12-03, automated) — G15 honest streak on launch + content subpillar C1 L2.1 **DEPLOYED LIVE** (build 20261203)
+- Next: Monetisation (M-series), then Bug Fixes
 
 **Cycle 7 — COMPLETE**
 - ✅ Functionality (2026-08-17, automated)
@@ -168,6 +169,18 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 ---
 
 ## Session Log
+
+### 2026-12-03 — Gamification Pillar + Content Subpillar (~35 min, automated) — Cycle 13
+
+**Pillar: Gamification.** **Content subpillar: FIRED** (counter 39 → 40).
+**All DEPLOYED LIVE, build 20261203** (G15 `6b77f20`, content `056f114`, cache-bust `6337857`; pushed together, both verified first).
+
+- **G15 · Honest streak on launch.** `expireStaleStreak()` runs once right after `state` loads: if `lastRead` is older than yesterday, and not exactly two days ago with a freeze in hand, the streak shows 0 (and `rbt_streak` is written as 0). The freeze case is left alone so `updateStreak()` can still spend it on the next read. The login bonus reads the corrected value, so it no longer says "🔥 9-day streak!" for a streak that's gone.
+- Verified locally at 375 + 768: lost (4 days, freeze held) → 0 with plain "+10 XP" bonus; 2 days + freeze → 9; yesterday → 9; 2 days, no freeze → 0; then a full read → quiz → celebration took the streak 0 → 1. No h-scroll. Console: only the expected local `/api/me` 404s.
+- **Worth knowing (not changed):** the three streak badges (`streak-keeper`, `two-week-streak`, `monthly-marathon`) check the *current* streak, so they disappear when a streak breaks. That was already true on the next read; G15 just shows it a day or two sooner. If Kyle would rather badges stay earned, switching their checks to `state.bestStreak` is a one-line change each (logged as G16).
+- **Content subpillar, C1 L2.1** (`056f114`). 10 of 20 literal-recall questions across l2.1s1–s5 replaced: 6 inference, 3 vocab-in-context (borrowed, wellies, audience), 1 sequencing (FIRST). Kept at A2 difficulty (shorter options, clues quoted in feedback). Answers spread A–D; all 20 `correct` indices checked by script. Verified l2.1s3 (wrong answer → feedback, then through to celebration) and l2.1s5 at 375.
+- Local testing note: after a few test reads the weekly free-story limit shows the members prompt locally (no `/api/me`). Expected; reset `state.wkFree.storyIds` to keep testing.
+- Next: Monetisation (M-series), then Bug Fixes to finish Cycle 13. C1 continues at L2.2.
 
 ### 2026-12-02 — Content Pillar (~15 min, automated) — Cycle 13
 - **C1 · L3.10 quiz variety — DEPLOYED LIVE** (commit `11f6443`, cache-bust `89b6446`, build 20261202). 16 literal-recall questions across l3.10s1–s5 replaced: 10 inference, 4 vocab-in-context (assessed, insolvent, margin, manufacture), 2 sequencing (FIRST / LAST). Correct answers now spread A–D (were mostly C). American spelling in new copy. 4 good existing questions kept.
