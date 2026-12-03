@@ -1444,6 +1444,18 @@ const state = {
   firstTryPerfect: JSON.parse(localStorage.getItem('rbt_ftp')||'[]'), // story ids where 100% on first completion
   lastFirstTryPerfect: false, // transient — set in finishStory(), read by renderCelebration()
 };
+// G15: updateStreak() only runs when a story is finished, so after 2+ missed days the header would keep
+// showing the old streak until the next read. On launch, if the streak is already lost, show 0 so the
+// number is honest. A streak is still alive if the last read was today or yesterday, or two days ago
+// with a freeze in hand (updateStreak() spends that freeze on the next read).
+(function expireStaleStreak(){
+  if(!state.streak || !state.lastRead) return;
+  const day=n=>new Date(Date.now()-n*86400000).toDateString();
+  if(state.lastRead===day(0) || state.lastRead===day(1)) return;
+  if(state.lastRead===day(2) && (state.streakFreezes||0)>0) return;
+  state.streak=0;
+  localStorage.setItem('rbt_streak','0');
+})();
 // Resume an unfinished ceremony (tab closed / reloaded before tapping Continue). Champion first — it
 // can only be pending once its sub-level ceremony has already been completed.
 if(state.screen==='home'){
