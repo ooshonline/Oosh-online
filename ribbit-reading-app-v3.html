@@ -462,6 +462,7 @@
     .badge-inner{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
     .badge-lock{position:absolute;bottom:-2px;right:-2px;width:19px;height:19px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:9px;color:white}
     .badge-name{font-family:var(--font-body);font-weight:700;font-size:10.5px;text-align:center;line-height:1.25}
+    .badge-tip-share{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:44px;margin-top:7px;border:none;border-radius:8px;background:var(--primary);color:white;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
     .badge-tooltip{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:140px;background:var(--navy);color:white;font-size:10px;font-weight:600;border-radius:10px;padding:7px 9px;text-align:center;z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.25);line-height:1.4}
     .badge-prog-wrap{width:100%;margin-top:1px}
     .badge-prog-bg{height:3px;background:#E8EBF0;border-radius:999px;overflow:hidden;margin-bottom:2px}
@@ -2136,13 +2137,16 @@ function badgeShareCard(){
     </div>
   </div>`;
 }
-async function shareBadge(){
-  const b=BADGES.find(x=>x.id===state.badgeShare);
-  if(!b) return;
+// M14: also called from an earned badge's tooltip on Rewards, with that badge's id.
+// Only clears the Home card when the shared badge is the one the card is offering.
+async function shareBadge(id){
+  const bid=id||state.badgeShare;
+  const b=BADGES.find(x=>x.id===bid);
+  if(!b || !earnedBadgeIds().includes(b.id)) return;
   // Preload the badge art so the canvas can draw it; falls back to a medal emoji if it fails.
   const img=await new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=`images/badges/badge-${b.id}.webp`; });
   const done=await shareProgress('badge',{badge:b, img});
-  if(done){ state.badgeShare=''; save(); render(); }
+  if(done && state.badgeShare===b.id){ state.badgeShare=''; save(); render(); }
 }
 function dismissBadgeShare(){ state.badgeShare=''; save(); render(); }
 const VOCAB_MILESTONES=[10,25,50,100];
@@ -4386,7 +4390,7 @@ function renderRewards(){
           <div class="badge-name" style="color:${earned?'var(--text)':'#B0B8C1'}">${name}</div>
           ${prog?`<div class="badge-prog-wrap"><div class="badge-prog-bg"><div class="badge-prog-bar" style="width:${progPct}%"></div></div><div class="badge-prog-text">${prog.cur}/${prog.tot}</div></div>`:''}
         </button>
-        ${tooltipOpen?`<div class="badge-tooltip">${earned?t('earnedBadge'):t('earnedToEarn',hint)}</div>`:''}
+        ${tooltipOpen?`<div class="badge-tooltip">${earned?t('earnedBadge'):t('earnedToEarn',hint)}${earned?`<button class="badge-tip-share" onclick="shareBadge('${b.id}')">${t('badgeShareBtn')}</button>`:''}</div>`:''}
       </div>`;
     }).join('');
     return `<div>
