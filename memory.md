@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 40`
+`contentSubpillarRun: 41`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: skipped next session (counter = 40, even). C1 continues at L2.2 (L2.1 done 2026-12-03).
+Next subpillar: FIRES next session (counter = 41, odd). C1 continues at L2.2 (L2.1 done 2026-12-03).
 
 ---
 
@@ -140,7 +140,8 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 - ✅ UX (2026-12-01, automated) — X14 toasts pause in reader/quiz + content subpillar C1 L3.9 **DEPLOYED LIVE** (builds 20261201, 20261201b)
 - ✅ Content (2026-12-02, automated) — C1 L3.10 quiz variety **DEPLOYED LIVE** (commit `11f6443`, build 20261202)
 - ✅ Gamification (2026-12-03, automated) — G15 honest streak on launch + content subpillar C1 L2.1 **DEPLOYED LIVE** (build 20261203)
-- Next: Monetisation (M-series), then Bug Fixes
+- ✅ Monetisation (2026-12-07, automated) — M14 share any earned badge from Rewards **DEPLOYED LIVE** (commit `cec0d51`, build 20261207)
+- Next: Bug Fixes / Implementation Check (finishes Cycle 13)
 
 **Cycle 7 — COMPLETE**
 - ✅ Functionality (2026-08-17, automated)
@@ -169,6 +170,13 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 ---
 
 ## Session Log
+
+### 2026-12-07 — Monetisation Pillar (~15 min, automated) — Cycle 13
+- **M14 · Share any earned badge from Rewards — DEPLOYED LIVE** (commit `cec0d51`, cache-bust `04f46f7`, build 20261207; confirmed live on ribbitpond.com/read/ and github.io, console clean). An earned badge's tooltip now has a 44px "Share my badge / バッジをシェア" button (reuses `badgeShareBtn`). `shareBadge(id)` takes an optional id, refuses unearned badges, and only clears the Home M12 card when it shares the badge that card is offering.
+- No share icon exists in `ICONS`, so the button is text-only (same as the Home card's button). Didn't add one.
+- Verified locally at 375 and 768, en + ja: real tap on Ten Tales drew the badge card (art loaded) while the Home card (Quiz Ace) stayed; sharing Quiz Ace cleared it; locked badges show no button. No h-scroll. Golden path home → library → reader → quiz OK. Console: expected local `/api/me` 404 plus one connection reset from the single-threaded python server.
+- Content subpillar: skipped (counter was 40, even). Counter now 41, so it fires next run (C1 L2.2).
+- Next: Bug Fixes / Implementation Check to close Cycle 13.
 
 ### 2026-12-03 — Gamification Pillar + Content Subpillar (~35 min, automated) — Cycle 13
 
