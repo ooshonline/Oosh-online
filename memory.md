@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 41`
+`contentSubpillarRun: 42`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: FIRES next session (counter = 41, odd). C1 continues at L2.2 (L2.1 done 2026-12-03).
+Next subpillar: SKIPPED next session (counter = 42, even). C1 continues at L2.3 (L2.2 done 2026-12-08).
 
 ---
 
@@ -134,14 +134,14 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 
 **Cycle 12 — COMPLETE. Next run starts Cycle 13 with Functionality.**
 
-**Cycle 13 — IN PROGRESS**
+**Cycle 13 — COMPLETE. Next run starts Cycle 14 with Functionality.**
 - ✅ Functionality (2026-11-27, automated) — F12 flashcard example sentence + 2 bug fixes (Friday Home crash, "Hear “undefined”") + content subpillar C1 L3.8 **DEPLOYED LIVE** (build 20261127b)
 - ✅ UI (2026-11-30, automated) — U10 night theme for sub-level / level-champion / placement / story-complete screens **DEPLOYED LIVE** (commit `90a200a`, build 20261130)
 - ✅ UX (2026-12-01, automated) — X14 toasts pause in reader/quiz + content subpillar C1 L3.9 **DEPLOYED LIVE** (builds 20261201, 20261201b)
 - ✅ Content (2026-12-02, automated) — C1 L3.10 quiz variety **DEPLOYED LIVE** (commit `11f6443`, build 20261202)
 - ✅ Gamification (2026-12-03, automated) — G15 honest streak on launch + content subpillar C1 L2.1 **DEPLOYED LIVE** (build 20261203)
 - ✅ Monetisation (2026-12-07, automated) — M14 share any earned badge from Rewards **DEPLOYED LIVE** (commit `cec0d51`, build 20261207)
-- Next: Bug Fixes / Implementation Check (finishes Cycle 13)
+- ✅ Bug Fixes / Implementation Check (2026-12-08, automated) — B-recap-tap 44px week-recap ✕ + content subpillar C1 L2.2 **DEPLOYED LIVE** (build 20261208, confirmed on ribbitpond.com/read/ + github.io, console clean)
 
 **Cycle 7 — COMPLETE**
 - ✅ Functionality (2026-08-17, automated)
@@ -170,6 +170,13 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 ---
 
 ## Session Log
+
+### 2026-12-08 — Bug Fixes Pillar + Content Subpillar (~25 min, automated) — Cycle 13 (closes it)
+- **B-recap-tap · Week-recap ✕ was a 16×16px tap target — DEPLOYED LIVE** (commit `01d6538`, cache-bust `d3d8285`, build 20261208). Reproduced first (measured 16×16 at 375). Now 44×44 with negative margins into the card padding, so the card height is unchanged (113.5px before and after); `position:relative;z-index:1` stops the stats row covering the bottom of the hit area. Hit-tested all four corners + centre; a real tap dismissed the card. Checked at 375 and 768, no h-scroll.
+- **Content subpillar, C1 L2.2** (`9db0ad1`). 11 literal-recall questions across l2.2s1–s5 replaced: 6 inference, 3 vocab-in-context (crept, passionate, relieved), 2 sequencing (FIRST, AFTER). Two more reordered/reworded so correct answers spread A–D in every story (were mostly C). All 20 `correct` indices checked by script. Played l2.2s4 through by taps at 375 (one deliberate wrong answer → new feedback) to the celebration.
+- Golden path home → library → reader → quiz → celebration OK. Console: only the expected local `/api/me` 404s.
+- Local testing note: the browser kept the old `ribbit-stories.js?v=20261207` until the cache-bust; bump `?v=` before verifying content changes.
+- Cycle 13 complete. Next: Cycle 14, Functionality. Subpillar skipped next run (counter 42, even). C1 continues at L2.3.
 
 ### 2026-12-07 — Monetisation Pillar (~15 min, automated) — Cycle 13
 - **M14 · Share any earned badge from Rewards — DEPLOYED LIVE** (commit `cec0d51`, cache-bust `04f46f7`, build 20261207; confirmed live on ribbitpond.com/read/ and github.io, console clean). An earned badge's tooltip now has a 44px "Share my badge / バッジをシェア" button (reuses `badgeShareBtn`). `shareBadge(id)` takes an optional id, refuses unearned badges, and only clears the Home M12 card when it shares the badge that card is offering.
