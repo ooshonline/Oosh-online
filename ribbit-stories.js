@@ -2623,13 +2623,13 @@ STORIES[2][1].push({
     "disappointed":{def:"Feeling sad because something was not as good as you hoped.",pos:"adjective"}
   },
   quiz:[
-    {question:"How long did Amir spend on his project?",options:["One week","Two weeks","Three weeks","Four weeks"],correct:2,
-     feedback:"The story says 'Amir spent three weeks building his science fair project.'"},
+    {question:"Why did the younger children gasp?",options:["The red foam surprised them","They were scared of Amir","They wanted to win a prize","The judges were angry"],correct:0,
+     feedback:"Red foam started to bubble and pour down the sides. It was a big surprise, so they gasped and one child clapped."},
     {question:"What did Amir mix to make the volcano erupt?",options:["Water and salt","Vinegar and bicarbonate of soda","Lemon juice and sugar","Milk and flour"],correct:1,
      feedback:"The story says 'Amir mixed vinegar and bicarbonate of soda inside the volcano.'"},
-    {question:"What place did Amir win?",options:["First","Second","Third","He did not win"],correct:1,
-     feedback:"The story says 'he won second place.'"},
-    {question:"How did Amir feel about second place at the end?",options:["Still very disappointed","Angry","Proud but still sad","He decided it was actually brilliant"],correct:3,
+    {question:"What happened FIRST on the day of the science fair?",options:["The judges asked Amir questions","Amir won second place","Red foam poured down the sides","Amir carried his volcano to school"],correct:3,
+     feedback:"In the morning, 'Amir carried his volcano carefully to school.' The eruption, the judges and the prize all came later."},
+    {question:"How did Amir feel about second place at the end?",options:["Still very disappointed","Angry","He decided it was actually brilliant","Proud but still sad"],correct:2,
      feedback:"The story says 'he decided second place was actually brilliant.'"}
   ],
   images:['images/e2/e2_the_science_fair_1.webp','images/e2/e2_the_science_fair_2.webp','images/e2/e2_the_science_fair_3.webp']
@@ -2657,11 +2657,11 @@ STORIES[2][1].push({
   quiz:[
     {question:"Whose idea was the midnight feast?",options:["Jacob's","The narrator's","Bea's","Dad's"],correct:2,
      feedback:"The story says 'Bea had an idea. She whispered that we should have a midnight feast.'"},
-    {question:"What time did they plan to meet?",options:["Eleven o'clock","Midnight","One o'clock","Half past eleven"],correct:1,
-     feedback:"The story says 'We agreed to set our alarms for twelve o'clock.'"},
-    {question:"What problem did they have with Jacob?",options:["He refused to come","He had eaten already","He was still fast asleep","He made too much noise"],correct:2,
-     feedback:"The story says 'We found Jacob still fast asleep. We had to shake him three times.'"},
-    {question:"What gave them away at the end?",options:["The torch light","Bea laughing","Jacob walking into the door","The alarm going off again"],correct:2,
+    {question:"The narrator 'crept' out of bed. How did they move?",options:["Slowly and quietly","Fast and loudly","On one leg","With a big jump"],correct:0,
+     feedback:"They crept 'in the dark, trying not to make a sound.' To creep is to move slowly and quietly."},
+    {question:"Why did they answer Dad 'very quietly'?",options:["They were very tired","They had sore throats","Dad was asleep","They didn't want Dad to find out about the feast"],correct:3,
+     feedback:"The feast was a secret. They said yes very quietly and ran back to bed so Dad wouldn't come and look."},
+    {question:"What made a huge noise on the way back to bed?",options:["The torch falling","Jacob walking into the door","Bea laughing","The alarm going off again"],correct:1,
      feedback:"The story says 'Jacob walked into the door and made a huge noise.'"}
   ],
   images:['images/e2/e2_the_midnight_feast_1.webp','images/e2/e2_the_midnight_feast_2.webp','images/e2/e2_the_midnight_feast_3.webp']
@@ -2689,12 +2689,12 @@ STORIES[2][1].push({
   quiz:[
     {question:"Where did Sofia live?",options:["Argentina","Mexico","Brazil","Portugal"],correct:2,
      feedback:"The story says 'she lived in Brazil.'"},
-    {question:"What was Sofia's pet parrot called?",options:["Coco","Mango","Rio","Loro"],correct:0,
-     feedback:"The story says 'She had a pet parrot called Coco.'"},
-    {question:"How many questions did Sofia ask in her letter?",options:["Four","Six","Eight","Ten"],correct:2,
-     feedback:"The story says 'she asked me eight questions about my life.'"},
-    {question:"What did Sofia say she could not imagine?",options:["Snow","Cold food","Having a dog","So much rain"],correct:3,
-     feedback:"Sofia wrote 'I cannot imagine so much rain!'"}
+    {question:"Sofia said her country is 'passionate' about football. What does that mean?",options:["People don't like football","Football is new there","People only play football at night","People love football very much"],correct:3,
+     feedback:"Passionate means having very strong, excited feelings about something. People in Brazil love football."},
+    {question:"Why did the narrator read Sofia's letter three times?",options:["They couldn't read English","They really enjoyed it","The teacher told them to","It was very short"],correct:1,
+     feedback:"You read a letter again and again when you like it. The narrator had waited two weeks for Sofia's reply."},
+    {question:"Why did Sofia laugh about the rain?",options:["It is sunny almost every day where she lives","She hates rain","Her parrot can say 'rain'","She thought the narrator was joking"],correct:0,
+     feedback:"Sofia wrote 'We have sun almost every day here.' So a place with lots of rain sounded funny to her."}
   ],
   images:['images/e2/e2_the_pen_pal_1.webp','images/e2/e2_the_pen_pal_2.webp','images/e2/e2_the_pen_pal_3.webp']
 });
@@ -2723,10 +2723,10 @@ STORIES[2][1].push({
      feedback:"The story says 'there was a huge skeleton of a blue whale hanging from the ceiling.'"},
     {question:"How did the child get separated from the group?",options:["They went to the toilet","They stopped to read a sign about the T-rex","They went to the gift shop","They got on the wrong coach"],correct:1,
      feedback:"The story says 'I stopped to read a sign about the Tyrannosaurus rex.'"},
-    {question:"What did the child remember Mum always says?",options:["Call me straight away","Stay with the group","Stay calm, find a member of staff","Go back to the entrance"],correct:2,
-     feedback:"The story says 'stay calm, find a member of staff.'"},
-    {question:"What did Miss Osei and the child talk about on the way home?",options:["The T-rex","The gift shop","Getting lost","The whale"],correct:3,
-     feedback:"The story says 'we talked about the whale the whole way back.'"}
+    {question:"Miss Osei looked very 'relieved.' How did she feel?",options:["Glad that the problem was over","Angry and tired","Bored","Surprised by the whale"],correct:0,
+     feedback:"Relieved means glad and less worried. The lost child was safe, so Miss Osei could stop worrying."},
+    {question:"Why did Miss Osei sit next to the child on the coach?",options:["There were no other seats","She wanted to tell them off","She was lost too","She wanted to help the child feel calm again"],correct:3,
+     feedback:"The child's legs 'still felt a bit shaky.' Miss Osei sat with them and talked about the whale to help them feel better."}
   ],
   images:['images/e2/e2_lost_in_the_museum_1.webp','images/e2/e2_lost_in_the_museum_2.webp','images/e2/e2_lost_in_the_museum_3.webp']
 });
@@ -2755,10 +2755,10 @@ STORIES[2][1].push({
      feedback:"The story says 'raising money for new sports equipment.'"},
     {question:"What did the child and Chloe decide to make?",options:["Chocolate brownies","Lemon cupcakes","Banana bread","Shortbread biscuits"],correct:1,
      feedback:"The story says 'We decided to make lemon cupcakes with white icing.'"},
-    {question:"How long did it take for their table to sell out?",options:["Five minutes","Ten minutes","Fourteen minutes","Twenty minutes"],correct:2,
-     feedback:"The story says 'Our table sold out in fourteen minutes.'"},
-    {question:"What did they raise enough money for?",options:["A new goal post","Two footballs and tennis rackets","Three basketballs","Sports uniforms"],correct:1,
-     feedback:"The story says 'two new footballs and a set of tennis rackets.'"}
+    {question:"Why did their table sell out so fast?",options:["People really liked their cupcakes","The cupcakes were free","There was only one cupcake","Mr. Ellis bought them all"],correct:0,
+     feedback:"Mr. Ellis said their cupcakes 'were the most popular item at the whole sale.'"},
+    {question:"What did the girls do just AFTER the cupcakes came out of the oven?",options:["Spread the icing","Mixed the batter","Carried them to school","Let them cool"],correct:3,
+     feedback:"The story says 'We let them cool and then spread the icing on top.'"}
   ],
   images:['images/e2/e2_the_bake_sale_1.webp','images/e2/e2_the_bake_sale_2.webp','images/e2/e2_the_bake_sale_3.webp']
 });
