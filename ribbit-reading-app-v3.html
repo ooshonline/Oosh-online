@@ -153,7 +153,8 @@
     .week-recap-card{background:linear-gradient(var(--primary-light),var(--primary-light)),var(--card);border:1.5px solid var(--border);border-radius:14px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px}
     .week-recap-top{display:flex;align-items:center;justify-content:space-between}
     .week-recap-title{font-weight:700;font-size:.85rem;color:var(--navy);letter-spacing:.02em;text-transform:uppercase}
-    .week-recap-dismiss{background:none;border:none;color:var(--text-muted);font-size:1rem;line-height:1;padding:0 2px;cursor:pointer;opacity:.7}
+    /* 44px tap target (B4); negative margins tuck it into the card padding so the card doesn't grow */
+    .week-recap-dismiss{background:none;border:none;color:var(--text-muted);font-size:1rem;line-height:1;padding:0;min-width:44px;min-height:44px;margin:-14px -14px -14px 0;display:inline-flex;align-items:center;justify-content:center;position:relative;z-index:1;cursor:pointer;opacity:.7}
     .week-recap-dismiss:hover{opacity:1}
     .week-recap-stats{display:flex;flex-wrap:wrap;gap:8px}
     .recap-stat-pill{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:5px 12px;font-size:.88rem;font-weight:600;color:var(--text);white-space:nowrap}
