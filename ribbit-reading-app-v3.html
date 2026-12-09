@@ -592,6 +592,11 @@
     .reader-page-text.page-enter-next{animation:page-slide-next .2s ease both}
     .reader-page-text.page-enter-prev{animation:page-slide-prev .2s ease both}
     @media(prefers-reduced-motion:reduce){.reader-page-text.page-enter-next,.reader-page-text.page-enter-prev{animation:none}}
+    /* F11 coach-mark. The reader page is always light paper (even in night theme), so these use fixed
+       light-paper colours: a soft tint of --primary with a darker ink of the same green (~7:1 contrast). */
+    .reader-hint{display:flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;margin:0 0 12px;padding:8px 12px 8px 14px;border:1.5px solid rgba(114,201,58,.45);border-radius:14px;background:#EAF6E0;color:#2E5A17;font:700 14px/1.3 'Nunito Sans',sans-serif;text-align:left;cursor:pointer;max-width:100%;animation:fade-up .3s ease both}
+    .reader-hint-hand{font-size:18px;flex-shrink:0}
+    .reader-hint-x{margin-left:4px;font-size:13px;opacity:.7;flex-shrink:0}
     .reader-text-area.easy-read .reader-page-text{line-height:2.2;letter-spacing:.03em;word-spacing:.12em}
     /* Portrait phones: side-by-side left the text column ~200px wide (2–3 words per line), so
        stack the illustration above the text. The square art stays uncropped (object-fit:contain);
@@ -1431,6 +1436,7 @@ const state = {
   pendingSublevel: JSON.parse(localStorage.getItem('rbt_pend_sl')||'null'), // set in finishStory() when a new sub-level is completed first time
   pendingLevelChampion: JSON.parse(localStorage.getItem('rbt_pend_lc')||'null'), // set in finishSublevelCeremony() when all 10 sub-levels done
   seenTour: localStorage.getItem('rbt_tour')==="1",
+  seenSentenceHint: localStorage.getItem('rbt_hint_sentence')==='1', // F11: reader tap-a-sentence coach-mark dismissed
   tourStep: 0, // transient — which tour slide is showing (0=tap word, 1=audio, 2=quests)
   autoPlay: localStorage.getItem('rbt_autoplay')==='1',
   lastWeekRecap: localStorage.getItem('rbt_wkrecap')||null, // ISO week key "YYYY-MM-DD" (Monday) — set on dismiss, resets each new week
@@ -1492,6 +1498,7 @@ function save(){
   localStorage.setItem('rbt_pend_sl', JSON.stringify(state.pendingSublevel||null));
   localStorage.setItem('rbt_pend_lc', JSON.stringify(state.pendingLevelChampion||null));
   localStorage.setItem('rbt_tour', state.seenTour?'1':'');
+  localStorage.setItem('rbt_hint_sentence', state.seenSentenceHint?'1':'');
   localStorage.setItem('rbt_autoplay', state.autoPlay?'1':'');
   localStorage.setItem('rbt_wkrecap', state.lastWeekRecap||'');
   localStorage.setItem('rbt_wkfree', JSON.stringify(state.wkFree));
@@ -1879,6 +1886,7 @@ function readerTextTap(e){
   if(!tok||!story) return;
   const sen=sentenceAt(story.paragraphs[state.currentPage], +tok.dataset.char);
   if(!sen) return;
+  dismissSentenceHint(); // F11: the learner has found sentence replay, so the coach-mark has done its job
   if(state.audioPlaying){ state.audioPlaying=false; render(); } // replay replaces page playback
   _litWord(-1);
   _litSentence(sen.start,sen.end);
@@ -1887,6 +1895,13 @@ function readerTextTap(e){
   if(!utter){ _litSentence(-1); return; }
   utter.onboundary=function(ev){ if(ev.name==='word'&&myTok===_sentenceTok&&state.screen==='reader') _litWord(sen.textStart+ev.charIndex); };
   utter.onend=utter.onerror=function(){ if(myTok===_sentenceTok){ _litSentence(-1); _litWord(-1); } };
+}
+// F11: one-off coach-mark in the reader that makes sentence replay (F9) discoverable. Shown until the
+// learner taps the bubble or taps a sentence; removed from the DOM directly so speech isn't interrupted.
+function dismissSentenceHint(){
+  if(state.seenSentenceHint) return;
+  state.seenSentenceHint=true; save();
+  const h=document.querySelector('.reader-hint'); if(h) h.remove();
 }
 // Escapes a word for interpolation into an inline onclick="..." JS string literal.
 function jsStr(word){ return String(word).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
@@ -3241,6 +3256,7 @@ const UI_STRINGS = {
     tourStep3Body:'Finish your quests every day to earn XP and unlock rewards!',
     tourSkip:'Skip', tourNext:'Next →', tourDone:"Let's go! 🐸",
     autoPlayLabel:'Auto', autoPlayTitle:'Auto-advance pages',
+    sentenceHint:'Tap a sentence to hear it again', sentenceHintClose:'Got it',
     comfortBtn:'Aa', comfortTitle:'Reading comfort', easyReadLabel:'Easy read',
     wordRemoved:'Word removed', undoBtn:'Undo', wordRestored:'↩ Word restored!',
     weekRecapTitle:'Last Week', weekRecapStories:(n)=>`📖 ${n} ${n===1?'story':'stories'}`,
@@ -3404,6 +3420,7 @@ const UI_STRINGS = {
     tourStep3Body:'毎日クエストを達成してXPをゲット！ごほうびをアンロックしよう！',
     tourSkip:'スキップ', tourNext:'つぎへ →', tourDone:'はじめよう！🐸',
     autoPlayLabel:'自動', autoPlayTitle:'ページを自動で送る',
+    sentenceHint:'文をタップすると、もう一度きけるよ', sentenceHintClose:'わかった',
     comfortBtn:'Aa', comfortTitle:'読みやすさ', easyReadLabel:'ゆったり読む',
     wordRemoved:'単語を削除しました', undoBtn:'元に戻す', wordRestored:'↩ 単語を元に戻しました！',
     weekRecapTitle:'先週のまとめ', weekRecapStories:(n)=>`📖 ${n}話よんだよ`,
@@ -3792,6 +3809,7 @@ function renderReader(){
       </div>
       <div class="reader-text-area${state.easyRead?' easy-read':''}" onclick="event.stopPropagation()" ontouchstart="readerSwipeStart(event)" ontouchend="readerSwipeEnd(event)" onscroll="readerTextScroll(this)">
         <div class="reader-progress-bar"><div class="reader-progress-fill" style="width:${progressPct}%"></div></div>
+        ${!state.seenSentenceHint&&'speechSynthesis' in window?`<button class="reader-hint" onclick="dismissSentenceHint()" aria-label="${escAttr(t('sentenceHint'))}. ${escAttr(t('sentenceHintClose'))}"><span class="reader-hint-hand" aria-hidden="true">👆</span><span class="reader-hint-text">${t('sentenceHint')}</span><span class="reader-hint-x" aria-hidden="true">✕</span></button>`:''}
         <div class="reader-page-text${state.pageDir?' page-enter-'+state.pageDir:''}" lang="en" onclick="readerTextTap(event)">${makeWordTappable(story.paragraphs[state.currentPage],story.vocabulary||{})}</div>
         <div id="page-turn-anim" class="page-turn-anim-slot"></div>
       </div>
