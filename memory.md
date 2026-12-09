@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 42`
+`contentSubpillarRun: 43`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: SKIPPED next session (counter = 42, even). C1 continues at L2.3 (L2.2 done 2026-12-08).
+Next subpillar: FIRES next session (counter = 43, odd). C1 continues at L2.3 (L2.2 done 2026-12-08).
 
 ---
 
@@ -143,6 +143,9 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 - ✅ Monetisation (2026-12-07, automated) — M14 share any earned badge from Rewards **DEPLOYED LIVE** (commit `cec0d51`, build 20261207)
 - ✅ Bug Fixes / Implementation Check (2026-12-08, automated) — B-recap-tap 44px week-recap ✕ + content subpillar C1 L2.2 **DEPLOYED LIVE** (build 20261208, confirmed on ribbitpond.com/read/ + github.io, console clean)
 
+**Cycle 14 — IN PROGRESS**
+- ✅ Functionality (2026-12-09, automated) — F11 reader tap-a-sentence coach-mark **DEPLOYED LIVE** (commit `b3ad4f8`, build 20261209)
+
 **Cycle 7 — COMPLETE**
 - ✅ Functionality (2026-08-17, automated)
 - ✅ UI (2026-08-18, automated)
@@ -170,6 +173,15 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 ---
 
 ## Session Log
+
+### 2026-12-09 — Functionality Pillar (~20 min, automated) — Cycle 14
+- **F11 · Reader tap-a-sentence coach-mark — DEPLOYED LIVE** (commit `b3ad4f8`, cache-bust `e29876d`, build 20261209). A one-off bubble ("👆 Tap a sentence to hear it again ✕" / 「文をタップすると、もう一度きけるよ」) sits between the progress bar and the page text. Tapping it, or tapping any sentence (which still replays it), removes it without a re-render, so speech isn't cut off. Persisted as `state.seenSentenceHint` / `rbt_hint_sentence`; hidden when the browser has no speech synthesis.
+- Fixed light-paper colours (#EAF6E0 tint, #2E5A17 ink, ~7:1) because the reader page stays cream in night theme; `--navy` turns pale there and would fail contrast.
+- Verified locally: 375 en (44px tall, no h-scroll; sentence tap → replay highlight, bubble gone, flag saved, not shown on page 2) and 768 ja (bubble tap dismisses). Golden path home → library → reader → quiz OK. Console: only the expected local `/api/me` 404s.
+- Testing note: clearing `rbt_hint_sentence` then reloading doesn't bring the hint back, because save() on exit writes the flag from state. Set `state.seenSentenceHint=false; render()` instead.
+- Added F13 (due-only flashcard chip) and F14 (quiz replay of last page) to the backlog; F10 still open.
+- Content subpillar: skipped (counter was 42, even). Counter now 43, so it fires next run (C1 L2.3).
+- Next: UI (Cycle 14).
 
 ### 2026-12-08 — Bug Fixes Pillar + Content Subpillar (~25 min, automated) — Cycle 13 (closes it)
 - **B-recap-tap · Week-recap ✕ was a 16×16px tap target — DEPLOYED LIVE** (commit `01d6538`, cache-bust `d3d8285`, build 20261208). Reproduced first (measured 16×16 at 375). Now 44×44 with negative margins into the card padding, so the card height is unchanged (113.5px before and after); `position:relative;z-index:1` stops the stats row covering the bottom of the hit area. Hit-tested all four corners + centre; a real tap dismissed the card. Checked at 375 and 768, no h-scroll.
