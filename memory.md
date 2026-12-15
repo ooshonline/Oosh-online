@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 43`
+`contentSubpillarRun: 44`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: FIRES next session (counter = 43, odd). C1 continues at L2.3 (L2.2 done 2026-12-08).
+Next subpillar: SKIPPED next session (counter = 44, even). C1 continues at L2.4 (L2.3 done 2026-12-15).
 
 ---
 
@@ -145,6 +145,7 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 
 **Cycle 14 — IN PROGRESS**
 - ✅ Functionality (2026-12-09, automated) — F11 reader tap-a-sentence coach-mark **DEPLOYED LIVE** (commit `b3ad4f8`, build 20261209)
+- ✅ UI (2026-12-15, automated) — U12 LEVEL COMPLETE label contrast + U13 placement choice badge + content subpillar C1 L2.3 **DEPLOYED LIVE** (builds 20261215, 20261215b)
 
 **Cycle 7 — COMPLETE**
 - ✅ Functionality (2026-08-17, automated)
@@ -173,6 +174,13 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 ---
 
 ## Session Log
+
+### 2026-12-15 — UI Pillar + Content Subpillar (~30 min, automated) — Cycle 14
+- **U12 + U13 — DEPLOYED LIVE** (commit `3d2e4d1`, cache-bust `24e5cae`, build 20261215; confirmed on ribbitpond.com/read/). U12: new `--lc-label-ink` token, #b86e00 in light (~4.9:1 on the gold glow, was ~2:1), #f9ad3b kept at night. U13: at night the 2px green border already read clearly, so the fix is small: the chosen placement option is now a `.place-option-chosen` class (was inline style) and its letter badge fills green with a #151515 letter, in both themes. Still no right/wrong colouring.
+- Verified locally: champion ceremony at 375 light (label rgb(184,110,0), screenshot) and 768 night (#f9ad3b); placement real tap at 768 night and 375 light, one chosen option only, no h-scroll. Golden path home → library → reader → quiz → home OK. Console: only the expected local `/api/me` 404s.
+- **Content subpillar, C1 L2.3** (`f794192`, cache-bust `8213fe2`, build 20261215b). 16 questions across l2.3s1–s5: 7 inference, 5 vocab-in-context (wagged, wonderful, puddles, beamed, open space), 2 sequencing (FIRST, LAST), 2 kept but reordered. Answers spread A–D in every story; all 20 `correct` indices checked by script. Options and feedback reuse the story's own words ("Mum", "pitch") rather than American swaps, so children can find them in the text. Played l2.3s5 through to story-complete and checked wrong-answer feedback on l2.3s2 at 375.
+- Added U14 (placement result chips contrast) and U15 (quiz letter badge contrast) to the backlog. U11 still waits on Kyle.
+- Next: UX (Cycle 14). Subpillar skipped next run (counter 44, even).
 
 ### 2026-12-09 — Functionality Pillar (~20 min, automated) — Cycle 14
 - **F11 · Reader tap-a-sentence coach-mark — DEPLOYED LIVE** (commit `b3ad4f8`, cache-bust `e29876d`, build 20261209). A one-off bubble ("👆 Tap a sentence to hear it again ✕" / 「文をタップすると、もう一度きけるよ」) sits between the progress bar and the page text. Tapping it, or tapping any sentence (which still replays it), removes it without a re-render, so speech isn't cut off. Persisted as `state.seenSentenceHint` / `rbt_hint_sentence`; hidden when the browser has no speech synthesis.
