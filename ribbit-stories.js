@@ -2783,10 +2783,10 @@ STORIES[2][2].push({
     "whispered":{ def:"spoke very quietly", pos:"verb" }
   },
   quiz:[
-    { question:"Where did Tom find the puppy?", options:["At school","Near the park gate","In the park office","On the road"], correct:1, feedback:"Tom saw the puppy sitting near the park gate." },
-    { question:"What did Tom do with the puppy?", options:["Took it home","Left it alone","Took it to the park office","Called Mrs Green"], correct:2, feedback:"Tom took the puppy to the park office." },
+    { question:"Why did Tom take the puppy to the park office?", options:["He wanted to keep it","He could not see its owner anywhere","The woman asked him to","The puppy was hurt"], correct:1, feedback:"Tom looked around but could not see anyone, so he went to the office for help." },
+    { question:"The puppy \"wagged\" its tail. What does this tell us?", options:["The puppy was friendly","The puppy was scared","The puppy was hungry","The puppy was sleepy"], correct:0, feedback:"A dog wags its tail when it is happy and friendly." },
     { question:"Who owned the puppy?", options:["Tom","The woman at the office","Mrs Green","Tom's friend"], correct:2, feedback:"The puppy belonged to Mrs Green." },
-    { question:"How did Tom feel at the end?", options:["Sad","Angry","Happy","Tired"], correct:2, feedback:"Tom felt happy because the puppy would go home." }
+    { question:"Why did Tom whisper \"Goodbye\"?", options:["He was angry with the puppy","He was tired after school","He did not want Mrs Green to hear","He liked the puppy and was a little sad to say goodbye"], correct:3, feedback:"Tom stroked the puppy one last time. He liked it, so saying goodbye was a little sad." }
   ],
   images:['images/e3/e3_the_lost_puppy_1.webp','images/e3/e3_the_lost_puppy_2.webp','images/e3/e3_the_lost_puppy_3.webp']
 });
@@ -2842,9 +2842,9 @@ STORIES[2][2].push({
   },
   quiz:[
     { question:"Why did Mia's hands feel shaky?", options:["She was cold","She was nervous","She was angry","She was sick"], correct:1, feedback:"Mia was nervous because it was her first time calling alone." },
-    { question:"Who answered the phone?", options:["Mia's mum","A teacher","Mia's grandmother","A friend"], correct:2, feedback:"Mia's grandmother answered the call." },
-    { question:"What did Mia talk about?", options:["Her dog","School and her new teacher","A book she read","The weather"], correct:1, feedback:"Mia told her grandmother about school and her new teacher." },
-    { question:"What did Mia decide at the end?", options:["To write a letter","To visit soon","To call every week","To send a photo"], correct:2, feedback:"Mia said she would call her grandmother every week." }
+    { question:"Grandma said, \"How wonderful to hear your voice!\" How did she feel?", options:["Very happy","Worried","Busy","Sleepy"], correct:0, feedback:"She laughed, and \"wonderful\" means very, very good. Grandma was very happy." },
+    { question:"What happened FIRST?", options:["Grandma talked about her roses","Mia talked about her new teacher","Mia said she would call every week","Mum showed Mia how to find the number"], correct:3, feedback:"First, Mum showed Mia how to find the number on the phone." },
+    { question:"Why do you think Mia wants to call every week?", options:["Her teacher told her to","Her grandmother was sick","She enjoyed the call and was not nervous anymore","Her mum asked her to"], correct:2, feedback:"Mia was smiling after the call. She enjoyed it, so she wants to do it again." }
   ],
   images:['images/e3/e3_the_phone_call_1.webp','images/e3/e3_the_phone_call_2.webp','images/e3/e3_the_phone_call_3.webp']
 });
@@ -2900,9 +2900,9 @@ STORIES[2][2].push({
   },
   quiz:[
     { question:"Why did Sam go out in the rain?", options:["To play","To visit a friend","To buy bread","To walk his dog"], correct:2, feedback:"Sam needed to buy bread for his mum's dinner." },
-    { question:"What did Sam wear to go outside?", options:["A scarf and gloves","A yellow raincoat and boots","An umbrella and hat","A grey jacket"], correct:1, feedback:"Sam wore his yellow raincoat and boots." },
-    { question:"Who was the shopkeeper?", options:["Mr Green","Mr Smith","Mr Patel","Mr Brown"], correct:2, feedback:"The shopkeeper was Mr Patel." },
-    { question:"What did Sam's mum do when he got home?", options:["Gave him a gift","Hugged him tight","Made dinner","Laughed at him"], correct:1, feedback:"Sam's mum hugged him tight and called him her brave boy." }
+    { question:"\"Puddles splashed under his feet.\" What are puddles?", options:["Small pools of water on the ground","Big stones","Wet leaves","Small fish"], correct:0, feedback:"Puddles are small pools of rainwater on the ground." },
+    { question:"Why was the bread warm?", options:["Sam held it close","Mr Patel had just baked it","It was in the sun","Sam's mum heated it"], correct:1, feedback:"Mr Patel said, \"I just baked it.\"" },
+    { question:"Why did Mum call Sam her \"brave boy\"?", options:["He was not scared of Mr Patel","He ran very fast","He paid with his own money","He went out in the heavy rain to help her"], correct:3, feedback:"Sam went out in very heavy rain to get bread for Mum. That was brave." }
   ],
   images:['images/e3/e3_the_rainy_day_shop_1.webp','images/e3/e3_the_rainy_day_shop_2.webp','images/e3/e3_the_rainy_day_shop_3.webp']
 });
@@ -2959,9 +2959,9 @@ STORIES[2][2].push({
   },
   quiz:[
     { question:"What did Lily paint?", options:["A forest","A city","The sea","A garden"], correct:2, feedback:"Lily painted a picture of the sea with blue, green, and white." },
-    { question:"How long did Lily work on her painting?", options:["One week","Two weeks","Three days","One month"], correct:1, feedback:"Lily worked on her painting every evening for two weeks." },
-    { question:"What did Lily win?", options:["A trophy","Money","A gold certificate","A new paintbrush"], correct:2, feedback:"Lily received a gold certificate for winning the competition." },
-    { question:"What did the teacher say about Lily's painting?", options:["It was too small","The waves looked real","The colours were wrong","It needed more work"], correct:1, feedback:"The teacher said Lily's waves looked like they were really moving." }
+    { question:"Why did Lily's brother keep asking, \"Is it finished yet?\"", options:["He wanted to see the finished painting","He wanted to use her paints","He did not like the sea","He was bored at school"], correct:0, feedback:"Lily worked on it for two weeks, and her brother wanted to see it finished." },
+    { question:"Lily \"beamed with pride.\" What does \"beamed\" mean here?", options:["Cried","Smiled a big smile","Shouted loudly","Ran quickly"], correct:1, feedback:"To beam is to smile a big, happy smile." },
+    { question:"Why did Lily win?", options:["She painted the biggest picture","She was the only one in the competition","Her picture was the first one in the hall","Her waves looked like they were really moving"], correct:3, feedback:"The teacher said her waves looked like they were really moving. She worked hard to make them look real." }
   ],
   images:['images/e3/e3_the_art_competition_1.webp','images/e3/e3_the_art_competition_2.webp','images/e3/e3_the_art_competition_3.webp']
 });
@@ -3017,10 +3017,10 @@ STORIES[2][2].push({
     "captain":{ def:"the leader of a team", pos:"noun" }
   },
   quiz:[
-    { question:"How did Jake feel before the match?", options:["Bored","Angry","Nervous","Excited and calm"], correct:2, feedback:"Jake felt butterflies in his stomach, which means he was nervous." },
-    { question:"What was the score at half-time?", options:["2–0","0–0","1–1","2–1"], correct:2, feedback:"At half-time the score was one goal each — 1–1." },
-    { question:"Who scored the winning goal?", options:["Dan","The captain","Jake","A different player"], correct:2, feedback:"Jake kicked the ball hard and it went into the top corner." },
-    { question:"What did the captain do after the final whistle?", options:["Ran off the pitch","Lifted the cup high","Hugged Jake","Talked to the coach"], correct:1, feedback:"The captain lifted the cup high above her head." }
+    { question:"How did Jake feel before the match?", options:["Nervous","Bored","Angry","Excited and calm"], correct:0, feedback:"Jake felt butterflies in his stomach, which means he was nervous." },
+    { question:"Jake \"saw an open space.\" What does this mean?", options:["A hole in the net","An empty seat in the crowd","A door to the changing room","A place on the pitch with no players near him"], correct:3, feedback:"An open space has no other players in it, so Jake could kick the ball freely." },
+    { question:"What happened LAST?", options:["Jake scored a goal","The score was one goal each","The captain lifted the cup","Jake walked onto the pitch"], correct:2, feedback:"At the very end, after the final whistle, the captain lifted the cup." },
+    { question:"Why did Dan say, \"Together\"?", options:["He wanted to play alone","The team can win if they all work as one team","He was the captain","He was tired"], correct:1, feedback:"Dan meant the team can win if they all work together." }
   ],
   images:['images/e3/e3_the_football_match_1.webp','images/e3/e3_the_football_match_2.webp','images/e3/e3_the_football_match_3.webp']
 });
