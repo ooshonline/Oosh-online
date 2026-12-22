@@ -2,10 +2,10 @@
 
 ## Content Subpillar Counter
 
-`contentSubpillarRun: 44`
+`contentSubpillarRun: 45`
 
 Runs every 2nd session. Subpillar fires when counter is ODD at session start; always increment at wrap-up.
-Next subpillar: SKIPPED next session (counter = 44, even). C1 continues at L2.4 (L2.3 done 2026-12-15).
+Next subpillar: RUNS next session (counter = 45, odd). C1 continues at L2.4 (L2.3 done 2026-12-15).
 
 ---
 
@@ -174,6 +174,14 @@ this Pages site, from Phase 3 on). Deploys still go to GitHub Pages, as before.
 ---
 
 ## Session Log
+
+### 2026-12-22 — UX Pillar (~20 min, automated) — Cycle 14
+- **X13 · No padlocks on open sub-levels — DEPLOYED LIVE** (commit `d5755df`, cache-bust `f442c68`, build 20261222; confirmed on ribbitpond.com/read/, console clean). Library path (`renderLibraryTierSublevels`) and the home journey track drew `status-lock` on every not-done, not-current node, ignoring `subLevelAvailable()`. Open nodes now show an empty ring (`.jn-open` / inline `var(--card)` + #C9D2DC border); the padlock still shows when a sub-level is genuinely locked, so this keeps working when the pathway system removes the DEV override.
+- Verified locally: Level 2 path at 375 light and 768 night, home track at 375, real tap on node 3 opened sub-level 3, no h-scroll. Golden path home → continue → reader → quiz OK. Console: only the expected local `/api/me` 404.
+- **Push was first rejected:** origin had `9c64f86` (PR #4, ribbitpond.com link on Profile, merged 13:35 today, presumably by Kyle). Not a concurrent local session, so I rebased (autostash kept the pre-existing `.claude/launch.json` edit), re-verified the combined tree (path fix + Profile link present), then pushed.
+- Ticked X15 (already shipped as F11). Added X16 (story counts on path nodes) and X17 (remember library position). X10 still open: quiz questions aren't tagged as inference yet, so it needs a data field first.
+- Subpillar skipped (counter was 44). Counter now 45, so it fires next run (C1 L2.4).
+- Next: Content (Cycle 14).
 
 ### 2026-12-15 — UI Pillar + Content Subpillar (~30 min, automated) — Cycle 14
 - **U12 + U13 — DEPLOYED LIVE** (commit `3d2e4d1`, cache-bust `24e5cae`, build 20261215; confirmed on ribbitpond.com/read/). U12: new `--lc-label-ink` token, #b86e00 in light (~4.9:1 on the gold glow, was ~2:1), #f9ad3b kept at night. U13: at night the 2px green border already read clearly, so the fix is small: the chosen placement option is now a `.place-option-chosen` class (was inline style) and its letter badge fills green with a #151515 letter, in both themes. Still no right/wrong colouring.
