@@ -1611,7 +1611,23 @@ function weeklyFreeRemaining(){
 }
 // M6: thin Vercel Analytics wrapper — silently no-ops on GitHub Pages, active after S1 (Vercel migration).
 // Never passes child PII; props limited to level ids, story ids, and event type labels.
-function trackEvent(name,props){ if(typeof window.va==='function') window.va('event',{name,...(props||{})}); }
+function trackEvent(name,props){
+  if(typeof window.va==='function') window.va('event',{name,...(props||{})});
+  rpBeacon('reading_'+String(name).replace(/[A-Z]/g,c=>'_'+c.toLowerCase()),props);
+}
+// App usage log for Ribbit Pond Analytics: posts to the webstore's /api/app-event
+// (same origin on ribbitpond.com/read/, like /api/me above). Only on ribbitpond.com, so
+// github.io sends nothing. No child data: event names, level and story ids only. The
+// tab-session id lives in sessionStorage under the webstore's shared rp-app-session key.
+function rpBeacon(name,props){
+  try{
+    if(!/(^|\.)ribbitpond\.com$/.test(location.hostname)) return;
+    let sid=sessionStorage.getItem('rp-app-session');
+    if(!sid){ sid=((window.crypto&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,36); sessionStorage.setItem('rp-app-session',sid); }
+    const body=JSON.stringify({name,props:props||{},session:sid});
+    if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/app-event',new Blob([body],{type:'application/json'})))) fetch('/api/app-event',{method:'POST',body,keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
 
 // Free tier: Level 1 always open; Levels 2–6 gated (subscription or weekly allowance).
 function canAccessLevel(levelId){ return levelId===1 || isSubscribed() || weeklyFreeRemaining()>0; }
@@ -1766,13 +1782,13 @@ function startReadingFromModal(){
   if(!canStartStory(state.selectedStory)){ showSubPrompt('story',state.selectedStory); return; }
   state.lastStoryId=state.selectedStory; state.modalOpen=false;
   state.currentPage=resumePage(state.selectedStory); state.audioPlaying=false; state.audioEverPlayed=false;
-  _sessionTappedWords=[]; navigate('reader');
+  _sessionTappedWords=[]; trackEvent('storyStarted',{storyId:String(state.selectedStory)}); navigate('reader');
 }
 function readAgain(){
   delete state.readingPos[state.lastStoryId]; save();
   state.currentPage=0; state.audioPlaying=false; state.audioEverPlayed=false; _sessionTappedWords=[]; navigate('reader');
 }
-function startReadingDirect(id){ if(!canStartStory(id)){ showSubPrompt('story',id); return; } state.lastStoryId=id; state.currentPage=resumePage(id); state.audioPlaying=false; state.audioEverPlayed=false; _sessionTappedWords=[]; navigate('reader'); }
+function startReadingDirect(id){ if(!canStartStory(id)){ showSubPrompt('story',id); return; } state.lastStoryId=id; state.currentPage=resumePage(id); state.audioPlaying=false; state.audioEverPlayed=false; _sessionTappedWords=[]; trackEvent('storyStarted',{storyId:String(id)}); navigate('reader'); }
 
 // ── READING ──────────────────────────────────────────────
 // Stories are always English, regardless of UI language — without an explicit
@@ -2250,6 +2266,7 @@ function finishStory(story){
   const baseXP=30+state.quizCorrectCount*10;
   const xpEarned=prevScore===null ? baseXP : Math.round(baseXP*Math.max(0, newScore-prevScore));
   state.progress[story.id]={at:Date.now(), score:Math.max(newScore, prevScore||0)};
+  trackEvent('storyFinished',{storyId:String(story.id), score:accuracyPct});
   delete state.readingPos[story.id]; // finished — the continue card should move on
   if(xpEarned>0) awardXP(xpEarned);
   state.lastXpEarned=xpEarned;
@@ -4911,6 +4928,7 @@ function runHeaderAnims(){
 
 applyUiLang();
 render();
+rpBeacon('reading_open');
 loadEntitlement();
 setTimeout(checkDailyLoginBonus, 600);
 </script>
