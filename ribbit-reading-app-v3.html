@@ -1379,7 +1379,8 @@ function destLocked(d){ return false; /* DEV: all stories unlocked — remove wh
 // ── STATE (same localStorage keys as the live app, so progress carries over) ──
 const state = {
   screen: localStorage.getItem('rbt_seenSplash') ? 'home' : 'landing',
-  uiLang: localStorage.getItem('rbt_uilang')||'ja',
+  // ?lang=en sets the menus for a first visit only; a language already chosen here always wins.
+  uiLang: localStorage.getItem('rbt_uilang')||(new URLSearchParams(location.search).get('lang')==='en'?'en':'ja'),
   lastStoryId: localStorage.getItem('rbt_laststory')||null,
   progress: JSON.parse(localStorage.getItem('rbt_prog')||'{}'),
   xp: parseInt(localStorage.getItem('rbt_xp')||'0'),
@@ -1584,7 +1585,22 @@ function loadEntitlement(){
       if(_me.subscribed!==wasSub) render();
     })
     .catch(()=>{})
-    .finally(()=>{ clearTimeout(timer); _me.checked=true; });
+    .finally(()=>{ clearTimeout(timer); _me.checked=true; openLinkedStory(); });
+}
+// A link straight to one story (?story=l1.1s1), from the Ribbit Pond teacher planner. Waits for
+// the subscription check, so a member never sees the join prompt; canStartStory() still applies,
+// so a link opens nothing the learner couldn't open from the library.
+let _linkedStory=new URLSearchParams(location.search).get('story');
+function openLinkedStory(){
+  const id=_linkedStory; _linkedStory=null;
+  if(!id) return;
+  const q=new URLSearchParams(location.search); q.delete('story'); q.delete('lang');
+  history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));
+  if(!findStory(id)) return;
+  // The landing splash is skipped, as if "start" had been tapped: the class is here for the story.
+  localStorage.setItem('rbt_seenSplash','1');
+  if(state.screen==='landing') state.screen='home';
+  startReadingDirect(id);
 }
 function isSubscribed(){ return _me.subscribed; }
 // How many of the 3 weekly free story allowances remain for this calendar week.
